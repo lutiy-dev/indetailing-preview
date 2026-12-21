@@ -70,9 +70,25 @@ const paths=[
 ];
 function icon(path){return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg>'}
 const picker=document.querySelector('#picker'), trigger=document.querySelector('#pick');
+const serviceImages = [
+ ['marble.webp', 'Мастер ракелем разглаживает плёнку на мраморе'],
+ ['windows.webp', 'Панорамные окна с тонировкой и видом на озеро'],
+ ['glass.webp', 'Образец стекла с трещинами под прозрачной плёнкой'],
+ ['cabinet.webp', 'Плёнка на скруглённом углу деревянного фасада'],
+ ['velvet.webp', 'Чистка бордовой обивки прозрачной насадкой экстрактора']
+];
 const choices=services.map((name,i)=>{
  const symbol=icon(paths[i]);
  list.children[i].querySelector('summary').insertAdjacentHTML('afterbegin',symbol);
+ if(serviceImages[i]){
+  const [src,alt]=serviceImages[i];
+  const photo=new Image(1448,1086);
+  photo.alt=alt;
+  photo.className='service-photo';
+  photo.loading='lazy';
+  photo.src=src;
+  list.children[i].querySelector('summary').after(photo);
+ }
  const btn=document.createElement('button');
  btn.innerHTML=symbol+'<span>'+name+'</span>'+icon('M5 12l5 5L20 6');
  btn.onclick=()=>{service.value=i;update();picker.close()};

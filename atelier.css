@@ -236,3 +236,10 @@ body:has(#picker[open]){overflow:hidden}
  #protection .film-cutaway{grid-column:2;grid-row:1/5;align-self:center;aspect-ratio:1;margin:0}
  #protection dl{grid-template-columns:1fr;gap:14px}
 }
+
+#list .service-photo{display:block;width:100%;height:auto;min-height:0;max-width:640px;aspect-ratio:4/3;object-fit:cover;object-position:center;margin:15px 0 0;border-radius:12px}
+#list .service-photo+p{margin:18px 0 22px}
+@media(min-width:951px){
+ #list details[open]{display:flow-root}
+ #list .service-photo{float:right;width:43%;margin:12px 0 12px 5%}
+}
