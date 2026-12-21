@@ -230,10 +230,12 @@ body:has(#picker[open]){overflow:hidden}
 .rail img[src$="johnson.png"]{height:42px;filter:grayscale(1) invert(1) brightness(.6)}
 .dark .rail img[src$="johnson.png"]{filter:grayscale(1) sepia(.12)}
 .rail img[src$="never-scratch.png"]{height:43px}
-#protection .film-cutaway{display:block;width:100%;height:auto;min-height:0;aspect-ratio:1.14;object-fit:cover;object-position:center 51%;margin-top:24px;border-radius:12px}
+#protection .film-cutaway{width:100%;max-width:480px;aspect-ratio:4/5;margin:20px auto 0;background:center/contain no-repeat url("film-light.webp");mix-blend-mode:multiply}
+.dark #protection .film-cutaway{background-image:url("film-layers.webp");mix-blend-mode:screen}
+#protection{isolation:isolate}
 @media(min-width:951px){
  #protection{display:grid;grid-template-columns:1fr 1fr;column-gap:5vw;align-content:center}
- #protection .film-cutaway{grid-column:2;grid-row:1/5;align-self:center;aspect-ratio:1;margin:0}
+ #protection .film-cutaway{grid-column:2;grid-row:1/5;align-self:center;justify-self:center;max-width:400px;margin:0}
  #protection dl{grid-template-columns:1fr;gap:14px}
 }
 
