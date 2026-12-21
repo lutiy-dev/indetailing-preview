@@ -9,6 +9,16 @@ article a{display:inline-block;white-space:nowrap}
 <nav></nav>
 <article><video id="film" muted playsinline loop preload="none" aria-hidden="true"></video><button id="motion" hidden aria-label="Приостановить видео"></button><section><small>Детейлинг интерьеров</small><h1>Сохраняем<br>совершенство интерьера</h1><p>Защита камня, тонирование стекла и уход за мебелью</p><button onclick="mode(false)">Рассчитать стоимость</button><button onclick="mode(true)">Оставить заявку</button></section></article>
 <section id="services"><small>Защита · Эстетика · Уход</small><h2>С чем будем работать?</h2><div id="list"></div></section>
+<section id="protection" aria-labelledby="film-title">
+<small>Защитная плёнка</small>
+<h2 id="film-title">От чего защищает плёнка?</h2>
+<p>Степень защиты зависит от типа плёнки. Подбираем её под материал и нагрузку на поверхность.</p>
+<dl>
+<div><dt data-symbol="0">Столешницы</dt><dd>От мелких царапин и следов посуды на камне.</dd></div>
+<div><dt data-symbol="3">Мебель</dt><dd>От потёртостей на фасадах и царапин вокруг ручек.</dd></div>
+<div><dt data-symbol="2">Стекло</dt><dd>Для удержания осколков, если стекло разобьётся.</dd></div>
+</dl>
+</section>
 <section id="calc"><small>Предварительный расчёт</small><h2>Размеры поверхности</h2><form id="request" autocomplete="off">
 <select hidden id="service"></select><label>Услуга<button id="pick" type="button" aria-haspopup="dialog" aria-controls="picker"></button></label><label>Материал или объект<input id="material" placeholder="Например, мрамор"></label>
 <label>Длина, см<input type="number" inputmode="decimal" min="1" max="50000" step="any" id="lengthCm" placeholder="240"></label><label>Ширина, см<input type="number" inputmode="decimal" min="1" max="50000" step="any" id="widthCm" placeholder="90"></label>

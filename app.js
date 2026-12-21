@@ -95,22 +95,21 @@ const tabs=[
  'M12 4H8Q3 4 3 9v7q0 5 5 5h7q5 0 5-5v-4M9 15l1-4 8-8q1-1 2 0l1 1q1 1 0 2l-8 8Z'
 ];
 document.querySelectorAll('#dock button').forEach((b,i)=>b.querySelector('svg').outerHTML=icon(tabs[i]));
-list.querySelector("details p").insertAdjacentHTML("afterend",`<figure class="layers">
-<figcaption>Как устроена защита</figcaption>
-<svg viewBox="0 0 320 158" role="img" aria-label="Схема слоёв покрытия над камнем">
-<defs>
-<pattern id="stone" patternUnits="userSpaceOnUse" width="160" height="100"><image href="hero.jpg" width="160" height="100" preserveAspectRatio="xMidYMid slice"/></pattern>
-<linearGradient id="foil" x2="1" y2=".3"><stop stop-color="#ace4f5" stop-opacity=".17"/><stop offset=".44" stop-color="#fff" stop-opacity=".63"/><stop offset=".62" stop-color="#edfaff" stop-opacity=".12"/><stop offset="1" stop-color="#ddd" stop-opacity=".34"/></linearGradient>
-</defs>
-<g stroke-width=".7">
-<path fill="#947862" stroke="none" d="M12 109l95 19 67-28v15l-67 29-95-20z"/>
-<path fill="url(#stone)" stroke="#d3b890" d="M12 109l66-28 96 19-67 28z"/>
-<path fill="#d2b474" fill-opacity=".4" stroke="#dab97e" d="M12 76l66-28 96 19-67 28z"/>
-<path fill="url(#foil)" d="M12 43l66-28 96 19-67 28q-48-21-95-19z"/>
-<path d="M150 40h48m-48 33h48m-48 33h48" opacity=".65"/>
-</g>
-<g fill="currentColor" stroke="none" font-size="13"><text x="205" y="44">Плёнка</text><text x="205" y="77">Клеевой слой</text><text x="205" y="110">Камень</text></g>
-</svg>
-Прозрачная плёнка повторяет форму столешницы. Через неё виден рисунок камня. Слои на схеме показаны без масштаба.
-</figure>
-`);
+document.querySelectorAll('#protection dt').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(paths[el.dataset.symbol])));
+function revealControl(el){
+ if(!matchMedia('(max-width:950px)').matches || !el) return;
+ const vv=window.visualViewport;
+ const limit=Math.min(document.getElementById('dock').getBoundingClientRect().top,vv?vv.height+vv.offsetTop:innerHeight)-14;
+ const box=el.getBoundingClientRect();
+ const delta=Math.min(box.bottom-limit,box.top-72);
+ if(delta>0) window.scrollBy({top:delta,behavior:'instant'});
+}
+list.addEventListener('toggle',e=>{
+ if(e.target.open) requestAnimationFrame(()=>revealControl(e.target));
+},true);
+function revealField(){
+ const field=document.querySelector('#request :focus');
+ if(field) requestAnimationFrame(()=>{ if(field.getBoundingClientRect().top < innerHeight) revealControl(field); });
+}
+document.getElementById('request').addEventListener('focusin',revealField);
+window.visualViewport?.addEventListener('resize',revealField);

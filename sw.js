@@ -1,4 +1,4 @@
-const version='indetail-preview-v5';
+const version='indetail-preview-v6';
 const assets=['./','index.html','app.js','atelier.css','app.webmanifest','hero.jpg','interior.jpg','icon-192.png','icon-512.png'];
 self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(assets)));
 self.onactivate=e=>e.waitUntil((async()=>{
