@@ -220,3 +220,19 @@ body:has(#picker[open]){overflow:hidden}
 .rail img[src$="hexis.svg"]{height:32px}
 .rail img[src$="kpmf.png"]{height:30px}
 #brands .rail + .rail{margin-top:5px}
+
+/* Optical sizing shared by both themes and the stationary layout */
+.rail li>img,.rail .oracal{transform:scale(1.1)}
+.rail .oracal{width:106px;height:24px;overflow:hidden;position:relative;background:var(--milk)}
+.dark .rail .oracal img{mix-blend-mode:screen}
+.rail .oracal img{position:absolute;mix-blend-mode:multiply;max-width:none;width:175px;height:auto;left:50%;top:50%;transform:translate(-50%,-50%);filter:none}
+.dark .rail .oracal img{filter:invert(1)}
+.rail img[src$="johnson.png"]{height:42px;filter:grayscale(1) invert(1) brightness(.6)}
+.dark .rail img[src$="johnson.png"]{filter:grayscale(1) sepia(.12)}
+.rail img[src$="never-scratch.png"]{height:43px}
+#protection .film-cutaway{display:block;width:100%;height:auto;min-height:0;aspect-ratio:1.14;object-fit:cover;object-position:center 51%;margin-top:24px;border-radius:12px}
+@media(min-width:951px){
+ #protection{display:grid;grid-template-columns:1fr 1fr;column-gap:5vw;align-content:center}
+ #protection .film-cutaway{grid-column:2;grid-row:1/5;align-self:center;aspect-ratio:1;margin:0}
+ #protection dl{grid-template-columns:1fr;gap:14px}
+}
