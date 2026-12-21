@@ -19,8 +19,7 @@ small{letter-spacing:.23em}
 #services,#protection,#calc{padding:64px 8vw}
 #services h2{margin:12px 0 36px}
 summary{list-style:none;padding:8px 0}
-summary:after{content:'+';float:right}
-details[open] summary:after{content:'−'}
+summary::-webkit-details-marker{display:none}
 button{cursor:pointer}
 @media(max-width:950px){
 header{grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;padding:12px 3vw}
@@ -130,8 +129,9 @@ button:active{transform:scale(.97)}
 .dark #request>button,.dark #list button{background:var(--accent);color:#1b1916}
 #services summary{display:flex;align-items:center;gap:13px;font-size:clamp(18px,4.7vw,23px)}
 summary svg{color:var(--accent);width:25px;height:25px}
-summary:after,details[open] summary:after{margin-left:auto;content:'+';font:22px Arial;transition:transform .25s}
-details[open] summary:after{transform:rotate(45deg)}
+/* Use inline SVG for UI icons, never font glyphs or emoji. Keep labels as text. */
+summary .toggle-icon{margin-left:auto;color:inherit;width:17px;height:17px;transition:transform .25s}
+details[open] summary .toggle-icon{transform:rotate(45deg)}
 details{border-color:var(--line)}
 #picker{width:min(480px,calc(100% - 20px));max-height:86dvh;background:var(--surface);color:var(--ink);padding:16px;border:1px solid var(--line);border-radius:17px}
 #picker::backdrop{background:#0e100f80;backdrop-filter:blur(5px)}

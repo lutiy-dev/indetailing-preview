@@ -4,7 +4,7 @@
 @media(max-width:850px){article,form{display:block}img{height:45vh;min-height:260px}article section{padding:40px 6vw}header{font-size:13px}label,output{display:block;margin:20px 0}h1{font-size:clamp(34px,9vw,66px)}section{padding:40px 6vw}small{letter-spacing:.1em}}
 article a{display:inline-block;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="atelier.css?v=13">
+<link rel="stylesheet" href="atelier.css?v=15">
 <style>
 /* Keep film controls paired with their markup through cached updates. */
 #protection .layer .pin,#protection .layer .caption{position:absolute;display:grid;place-items:center;min-height:44px;cursor:pointer;margin:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -79,7 +79,7 @@ article a{display:inline-block;white-space:nowrap}
 const services=['Защита столешниц','Тонирование окон','Защитная плёнка для стекла','Оклейка мебели','Уход и клининг','Партнёрство'];
 const notes=['Для острова или обеденного стола укажите породу камня и размеры. Для подбора плёнки важны фактура и форма кромки.','Опишите, что мешает больше всего — блики на экране, яркое солнце или открытый вид с улицы.','Укажите тип стекла и место установки. Для витрины, перегородки и окна нужны разные решения.','Уточните материал фасадов и желаемую отделку. До оклейки важно проверить состояние основания.','Расскажите о поверхности и загрязнении. Для деликатных материалов способ очистки подбирают после осмотра.','Для дизайнеров, архитекторов, мебельщиков, застройщиков и управляющих компаний. Укажите тип объекта вместо материала.'];
 services.forEach((s,i)=>{
-service.add(new Option(s,i));list.insertAdjacentHTML('beforeend','<details><summary>'+s+'</summary><p>'+notes[i]+'</p><button type="button">Обсудить проект ↗</button></details>');
+service.add(new Option(s,i));list.insertAdjacentHTML('beforeend','<details><summary>'+s+'<svg class="toggle-icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14M10 3v14"/></svg></summary><p>'+notes[i]+'</p><button type="button">Обсудить проект</button></details>');
 list.lastChild.querySelector('button').onclick=()=>{service.value=i;mode(i===5)};
 
 
