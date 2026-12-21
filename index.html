@@ -1,0 +1,62 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>INDETAILING · Детейлинг интерьеров</title>
+<meta name="theme-color" content="#f5f3ef"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><script defer src="app.js"></script><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ef;color:#242625;font:16px/1.5 Arial}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:22px 6vw}b,small{letter-spacing:.16em}small{font-size:11px;text-transform:uppercase}a{color:inherit;text-underline-offset:6px}header a{text-decoration:none}button,input,select{font:inherit;color:inherit;padding:13px;border:1px solid #aaa;background:transparent}button{cursor:pointer;background:#505c49;color:white;border:0;padding:16px 24px}button:hover{background:#374132}section{padding:6vw}article{display:grid;grid-template-columns:48% 52%;align-items:center;background:#eae5dc}article section{padding-right:2vw}img{width:100%;height:78vh;min-height:540px;object-fit:cover;object-position:40%}h1,h2{font:normal clamp(38px,4.7vw,92px)/1.04 Georgia;letter-spacing:-.05em;margin:28px 0}h2{font-size:clamp(34px,4vw,70px)}p{max-width:48ch;margin:22px 0 32px}details{border-top:1px solid #bcb7ad;padding:18px 0}summary{cursor:pointer;font:24px Georgia}#calc{background:#242625;color:#f5f3ef}form{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:850px}input,select{display:block;width:100%;margin-top:7px;min-width:0}option{color:#242625;background:white}label{min-width:0}output,form div{grid-column:1/-1}output{font:26px Georgia}dialog{background:#f5f3ef;border:none;width:min(92%,700px);overflow-wrap:anywhere}dialog::backdrop{background:#0008}footer{font-size:14px}button,a,summary{touch-action:manipulation}article button{margin:0 20px 20px 0}
+@media(max-width:850px){article,form{display:block}img{height:45vh;min-height:260px}article section{padding:40px 6vw}header{font-size:13px}label,output{display:block;margin:20px 0}h1{font-size:clamp(34px,9vw,66px)}section{padding:40px 6vw}small{letter-spacing:.1em}}
+article a{display:inline-block;white-space:nowrap}
+</style>
+<link rel="stylesheet" href="atelier.css">
+<aside><button id="theme"></button><button id="install">Установить приложение ↓</button></aside><header><a href="#services">Услуги</a><a href="#calc" onclick="mode(false)">Калькулятор</a><strong>INDETAILING</strong><a href="#services" onclick="choose(5);return false">Партнёрам</a><button onclick="mode(true)">Оставить заявку</button></header>
+<nav></nav>
+<article><video id="film" muted playsinline loop preload="none" aria-hidden="true"></video><button id="motion" hidden aria-label="Приостановить видео"></button><section><small>Детейлинг интерьеров</small><h1>Сохраняем<br>совершенство интерьера</h1><p>Защита камня, тонирование стекла и уход за мебелью</p><button onclick="mode(false)">Рассчитать стоимость</button><button onclick="mode(true)">Оставить заявку</button></section></article>
+<section id="services"><small>Защита · Эстетика · Уход</small><h2>С чем будем работать?</h2><div id="list"></div></section>
+<section id="calc"><small>Предварительный расчёт</small><h2>Размеры поверхности</h2><form id="request" autocomplete="off">
+<label>Услуга<select id="service"></select></label><label>Материал или объект<input id="material" placeholder="Например, мрамор"></label>
+<label>Длина, см<input type="number" inputmode="decimal" min="1" max="50000" step="any" id="lengthCm" placeholder="240"></label><label>Ширина, см<input type="number" inputmode="decimal" min="1" max="50000" step="any" id="widthCm" placeholder="90"></label>
+<output id="result"></output>
+<label>Как к вам обращаться<input required maxlength="60" pattern=".*\S.*"  id="client"></label><label>Телефон<input type="tel" required maxlength="24" pattern="[+0-9 ()\-]{7,24}"  id="phone"></label>
+<div>Демо. Используйте вымышленные данные. Данные не сохраняются и не отправляются.</div>
+<button>Проверить заполнение</button><div role="status" id="notice"></div></form></section>
+<footer>INDETAILING · Демонстрационная версия</footer><nav id="dock" aria-label="Основная навигация">
+<button onclick="window.scrollTo(0,0)"><svg viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/></svg>Главная</button>
+<button onclick="document.getElementById('services').scrollIntoView()"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Услуги</button>
+<button onclick="if(service.value==='5')service.value='0';mode(false)"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7h8M8 12h.2M12 12h.2M16 12h.2M8 17h.2M12 17h.2M16 17h.2"/></svg>Расчёт</button>
+<button onclick="mode(true)"><svg viewBox="0 0 24 24"><path d="M20 12v8H4V4h8M10 14l1-4 8-8 3 3-8 8z"/></svg>Заявка</button>
+</nav>
+
+<script>
+const services=['Защита столешниц','Тонирование окон','Защитная плёнка для стекла','Оклейка мебели','Уход и клининг','Партнёрство'];
+const notes=['Для острова или обеденного стола укажите породу камня и размеры. Для подбора плёнки важны фактура и форма кромки.','Опишите, что мешает больше всего — блики на экране, яркое солнце или открытый вид с улицы.','Укажите тип стекла и место установки. Для витрины, перегородки и окна нужны разные решения.','Уточните материал фасадов и желаемую отделку. До оклейки важно проверить состояние основания.','Расскажите о поверхности и загрязнении. Для деликатных материалов способ очистки подбирают после осмотра.','Для дизайнеров, архитекторов, мебельщиков, застройщиков и управляющих компаний. Укажите тип объекта вместо материала.'];
+services.forEach((s,i)=>{
+service.add(new Option(s,i));list.insertAdjacentHTML('beforeend','<details><summary>'+s+'</summary><p>'+notes[i]+'</p><button type="button">Обсудить проект ↗</button></details>');
+list.lastChild.querySelector('button').onclick=()=>{service.value=i;mode(i===5)};
+if(i===5)return;
+
+});
+function update(){let area=lengthCm.value*widthCm.value/10000,partner=service.value==='5';lengthCm.disabled=widthCm.disabled=partner;
+result.textContent=partner?'Обсудим сотрудничество':(area>0&&lengthCm.validity.valid&&widthCm.validity.valid?area.toLocaleString('ru',{maximumFractionDigits:4})+' м² · '+'цена по запросу':'Можно оставить заявку без размеров');notice.textContent=''}
+function choose(i){
+  list.querySelectorAll('details').forEach((el,n)=>el.open=n===i);
+  service.value=i;update();
+  list.children[i].scrollIntoView({block:'center'});
+}
+services.slice(0,5).forEach((s,i)=>{
+  let btn=document.createElement('button');btn.textContent=s;
+  btn.onclick=()=>choose(i);document.querySelector('nav').append(btn)
+});
+function mode(quick){
+  document.querySelector('#calc h2').textContent=quick?'Оставить заявку':'Расчёт стоимости';
+  for(let field of [lengthCm,widthCm]){
+    field.parentElement.hidden=quick;
+    if(quick)field.value=''
+  }
+  result.hidden=quick;update();markDock();
+  document.querySelector('#calc').scrollIntoView()
+}
+request.oninput=update;update();
+request.onsubmit=e=>{e.preventDefault();if(phone.value.replace(/\D/g,'').length<7){notice.textContent='Проверьте номер телефона';return}
+request.reset();update();notice.textContent='Проверка пройдена. Данные не сохранены и не отправлены.'};</script></html>
+
+
+
+
+
