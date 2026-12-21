@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>INDETAILING · Детейлинг интерьеров</title>
-<meta name="theme-color" content="#f5f3ef"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><script defer src="app.js"></script><style>
+<meta name="theme-color" content="#f5f3ef"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><script defer src="app.js?v=14"></script><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f3ef;color:#242625;font:16px/1.5 Arial}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:22px 6vw}b,small{letter-spacing:.16em}small{font-size:11px;text-transform:uppercase}a{color:inherit;text-underline-offset:6px}header a{text-decoration:none}button,input,select{font:inherit;color:inherit;padding:13px;border:1px solid #aaa;background:transparent}button{cursor:pointer;background:#505c49;color:white;border:0;padding:16px 24px}button:hover{background:#374132}section{padding:6vw}article{display:grid;grid-template-columns:48% 52%;align-items:center;background:#eae5dc}article section{padding-right:2vw}img{width:100%;height:78vh;min-height:540px;object-fit:cover;object-position:40%}h1,h2{font:normal clamp(38px,4.7vw,92px)/1.04 Georgia;letter-spacing:-.05em;margin:28px 0}h2{font-size:clamp(34px,4vw,70px)}p{max-width:48ch;margin:22px 0 32px}details{border-top:1px solid #bcb7ad;padding:18px 0}summary{cursor:pointer;font:24px Georgia}#calc{background:#242625;color:#f5f3ef}form{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:850px}input,select{display:block;width:100%;margin-top:7px;min-width:0}option{color:#242625;background:white}label{min-width:0}output,form div{grid-column:1/-1}output{font:26px Georgia}dialog{background:#f5f3ef;border:none;width:min(92%,700px);overflow-wrap:anywhere}dialog::backdrop{background:#0008}footer{font-size:14px}button,a,summary{touch-action:manipulation}article button{margin:0 20px 20px 0}
 @media(max-width:850px){article,form{display:block}img{height:45vh;min-height:260px}article section{padding:40px 6vw}header{font-size:13px}label,output{display:block;margin:20px 0}h1{font-size:clamp(34px,9vw,66px)}section{padding:40px 6vw}small{letter-spacing:.1em}}
 article a{display:inline-block;white-space:nowrap}
@@ -7,7 +7,7 @@ article a{display:inline-block;white-space:nowrap}
 <link rel="stylesheet" href="atelier.css?v=13">
 <style>
 /* Keep film controls paired with their markup through cached updates. */
-#protection .layer .pin,#protection .layer .caption{position:absolute;display:grid;place-items:center;min-height:44px;cursor:pointer;margin:0;touch-action:manipulation}
+#protection .layer .pin,#protection .layer .caption{position:absolute;display:grid;place-items:center;min-height:44px;cursor:pointer;margin:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #protection .layer button.pin{left:var(--x);top:var(--y);width:44px;height:44px;transform:translate(-50%,-50%);background:transparent;padding:0;border:0;transition:none}
 #protection .layer .caption{color:var(--ink)}
 .pin:before,.pin:after{content:'';grid-area:1/1;border-radius:50%}
@@ -17,6 +17,10 @@ article a{display:inline-block;white-space:nowrap}
 .layer button.pin[aria-pressed=true]:before{background:var(--accent)}
 .layer button.pin[aria-pressed=true]:after{background:var(--surface)}
 .layer button.pin:focus-visible{outline:2px solid var(--accent);border-radius:50%}
+#protection label[for="film-pin-1"]{white-space:nowrap;font-size:clamp(12px,3.55vw,15px)}
+#layer-note{display:grid;grid-template-columns:minmax(0,1fr)}
+#layer-note>span{grid-area:1/1}
+#layer-note>[aria-hidden]{visibility:hidden;pointer-events:none}
 </style>
 <header><button id="theme"></button><a href="#services">Услуги</a><a href="#calc" onclick="mode(false)">Калькулятор</a><strong>INDETAILING</strong><a href="#services" onclick="choose(5);return false">Партнёрам</a><button onclick="mode(true)">Оставить заявку</button><button id="contact" aria-label="Связаться с нами" onclick="mode(true)"><svg viewBox="0 0 24 24"><path d="M8 19l-5 2 1-5a9 8.5 0 1 1 4 3M8 11h.2M12 11h.2M16 11h.2"/></svg></button></header>
 <nav></nav>
@@ -28,9 +32,9 @@ article a{display:inline-block;white-space:nowrap}
 <p>На схеме показан пример устройства плёнки. Состав слоёв и степень защиты зависят от выбранного материала.</p>
 <figure class="film-cutaway" aria-label="Условная схема защитной плёнки">
 <div class="film-art">
-<div class="layer" style="--x:31%;--y:29%;--a:55%;--b:12%;--delay:0ms">
-<svg aria-hidden="true" viewBox="0 0 400 500"><path pathLength="1" d="M124 145 L200 83 H290"/></svg>
-<button class="pin" id="film-pin-1" type="button" aria-controls="layer-note" aria-pressed="false" data-note="Наружный слой контактирует с водой и загрязнениями. От его свойств зависит уход за поверхностью."></button><label class="caption" for="film-pin-1">Защитное<br>покрытие</label>
+<div class="layer" style="--x:31%;--y:29%;--a:50%;--b:13%;--delay:0ms">
+<svg aria-hidden="true" viewBox="0 0 400 500"><path pathLength="1" d="M124 145 L196 83 H350"/></svg>
+<button class="pin" id="film-pin-1" type="button" aria-controls="layer-note" aria-pressed="false" data-note="Наружный слой контактирует с водой и загрязнениями. От его свойств зависит уход за поверхностью."></button><label class="caption" for="film-pin-1">Защитное покрытие</label>
 </div>
 <div class="layer" style="--x:21%;--y:51%;--a:2%;--b:37%;--delay:330ms">
 <svg aria-hidden="true" viewBox="0 0 400 500"><path pathLength="1" d="M84 255 V203 H12"/></svg>

@@ -205,10 +205,20 @@ const diagram=document.querySelector('.film-art');
 const note=document.querySelector('#layer-note');
 const hint=note.textContent;
 const pins=diagram.querySelectorAll('button');
+// Overlap all variants in a single grid cell so the tallest sets the height.
+const message=document.createElement('span');
+message.textContent=hint;
+note.replaceChildren(message);
+for(const text of [hint,...Array.from(pins,pin=>pin.dataset.note)]){
+ const measure=document.createElement('span');
+ measure.setAttribute('aria-hidden','true');
+ measure.textContent=text;
+ note.append(measure);
+}
 pins.forEach(pin=>pin.onclick=()=>{
  const select=pin.getAttribute('aria-pressed')!=='true';
  pins.forEach(other=>other.setAttribute('aria-pressed',String(select&&other===pin)));
- note.textContent=select?pin.dataset.note:hint;
+ message.textContent=select?pin.dataset.note:hint;
  if(select) requestAnimationFrame(()=>revealControl(note));
 });
 new IntersectionObserver(([entry],observer)=>{
