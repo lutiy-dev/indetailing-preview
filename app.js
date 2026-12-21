@@ -200,3 +200,20 @@ function setupBrands(){
  layout();
 }
 setupBrands();
+
+const diagram=document.querySelector('.film-art');
+const note=document.querySelector('#layer-note');
+const hint=note.textContent;
+const pins=diagram.querySelectorAll('button');
+pins.forEach(pin=>pin.onclick=()=>{
+ const select=pin.getAttribute('aria-pressed')!=='true';
+ pins.forEach(other=>other.setAttribute('aria-pressed',String(select&&other===pin)));
+ note.textContent=select?pin.dataset.note:hint;
+ if(select) requestAnimationFrame(()=>revealControl(note));
+});
+new IntersectionObserver(([entry],observer)=>{
+ if(entry.isIntersecting){
+  diagram.classList.add('reveal-layers');
+  observer.disconnect();
+ }
+},{threshold:.32}).observe(diagram);
