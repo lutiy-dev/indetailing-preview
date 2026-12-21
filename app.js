@@ -113,3 +113,74 @@ function revealField(){
 }
 document.getElementById('request').addEventListener('focusin',revealField);
 window.visualViewport?.addEventListener('resize',revealField);
+
+function setupBrands(){
+ const block=document.querySelector('#brands'), control=document.querySelector('#brand-motion');
+ let paused=false, visible=false, frame=0, last=0, drag=null, resume=0;
+ const tracks=Array.from(block.querySelectorAll('.rail'),(rail,i)=>({
+  rail, list:rail.firstElementChild, direction:i?1:-1, offset:i?-125:0
+ }));
+ function draw(t){
+  t.offset=((t.offset%t.width)-t.width)%t.width;
+  t.rail.querySelectorAll('ul').forEach(el=>el.style.transform='translate3d('+(Math.round(t.offset*devicePixelRatio)/devicePixelRatio)+'px,0,0)');
+ }
+ function layout(){
+  block.classList.toggle('moving',!reduced.matches);
+  control.hidden=reduced.matches;
+  for(const t of tracks){
+   t.rail.querySelectorAll('[aria-hidden]').forEach(el=>el.remove());
+   t.list.style.transform='';
+   if(reduced.matches) continue;
+   t.width=t.list.getBoundingClientRect().width;
+   if(!t.width) continue;
+   for(let i=0;i<Math.ceil(t.rail.clientWidth/t.width);i++){
+    const copy=t.list.cloneNode(true);
+    copy.setAttribute('aria-hidden','true');
+    t.rail.append(copy);
+   }
+   draw(t);
+  }
+  syncMotion();
+ }
+ function tick(now){
+  const dt=Math.min(100,now-last);last=now;
+  if(now>=resume) for(const t of tracks){
+   t.offset+=t.direction*dt*.019;
+   draw(t);
+  }
+  frame=requestAnimationFrame(tick);
+ }
+ function syncMotion(){
+  cancelAnimationFrame(frame);
+  if(!paused && !drag && visible && !document.hidden && !reduced.matches){
+   last=performance.now();frame=requestAnimationFrame(tick);
+  }
+ }
+ control.onclick=()=>{
+  paused=!paused;resume=0;
+  control.setAttribute('aria-label',paused?'Запустить движение логотипов':'Остановить движение логотипов');
+  control.querySelector('path').setAttribute('d',paused?'M7 5l11 7-11 7Z':'M9 6v12m6-12v12');
+  syncMotion();
+ };
+ for(const t of tracks){
+  t.rail.onpointerdown=e=>{
+   if(reduced.matches||!e.isPrimary||e.button!==0||drag)return;
+   t.rail.setPointerCapture(e.pointerId);
+   drag={id:e.pointerId,x:e.clientX};syncMotion();
+  };
+  t.rail.onpointermove=e=>{
+   if(drag?.id!==e.pointerId)return;
+   t.offset+=e.clientX-drag.x;drag.x=e.clientX;draw(t);
+  };
+  t.rail.onlostpointercapture=e=>{
+   if(drag?.id!==e.pointerId)return;
+   drag=null;resume=performance.now()+1400;syncMotion();
+  };
+ }
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncMotion()}).observe(block);
+ document.addEventListener('visibilitychange',syncMotion);
+ reduced.addEventListener('change',layout);
+ new ResizeObserver(layout).observe(block);
+ layout();
+}
+setupBrands();
