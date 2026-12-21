@@ -4,7 +4,20 @@
 @media(max-width:850px){article,form{display:block}img{height:45vh;min-height:260px}article section{padding:40px 6vw}header{font-size:13px}label,output{display:block;margin:20px 0}h1{font-size:clamp(34px,9vw,66px)}section{padding:40px 6vw}small{letter-spacing:.1em}}
 article a{display:inline-block;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="atelier.css?v=13">
+<style>
+/* Keep film controls paired with their markup through cached updates. */
+#protection .layer .pin,#protection .layer .caption{position:absolute;display:grid;place-items:center;min-height:44px;cursor:pointer;margin:0;touch-action:manipulation}
+#protection .layer button.pin{left:var(--x);top:var(--y);width:44px;height:44px;transform:translate(-50%,-50%);background:transparent;padding:0;border:0;transition:none}
+#protection .layer .caption{color:var(--ink)}
+.pin:before,.pin:after{content:'';grid-area:1/1;border-radius:50%}
+.pin:before{width:18px;height:18px;border:1px solid var(--accent);background:var(--surface);box-shadow:0 1px 5px #0003}
+.pin:after{z-index:1;width:7px;height:7px;background:var(--accent)}
+.layer .caption{left:var(--a);top:var(--b);transform:translateY(-50%);font:500 clamp(13px,3.55vw,15px)/1.18 Arial;text-align:left}
+.layer button.pin[aria-pressed=true]:before{background:var(--accent)}
+.layer button.pin[aria-pressed=true]:after{background:var(--surface)}
+.layer button.pin:focus-visible{outline:2px solid var(--accent);border-radius:50%}
+</style>
 <header><button id="theme"></button><a href="#services">Услуги</a><a href="#calc" onclick="mode(false)">Калькулятор</a><strong>INDETAILING</strong><a href="#services" onclick="choose(5);return false">Партнёрам</a><button onclick="mode(true)">Оставить заявку</button><button id="contact" aria-label="Связаться с нами" onclick="mode(true)"><svg viewBox="0 0 24 24"><path d="M8 19l-5 2 1-5a9 8.5 0 1 1 4 3M8 11h.2M12 11h.2M16 11h.2"/></svg></button></header>
 <nav></nav>
 <article><video id="film" muted playsinline loop preload="none" aria-hidden="true"></video><button id="motion" hidden aria-label="Приостановить видео"></button><section><small>Детейлинг интерьеров</small><h1>Сохраняем<br>совершенство интерьера</h1><p>Защита камня, тонирование стекла и уход за мебелью</p><button onclick="mode(false)">Рассчитать стоимость</button><button onclick="mode(true)">Оставить заявку</button></section></article>
