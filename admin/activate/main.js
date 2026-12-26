@@ -1,0 +1,3 @@
+import {config} from '../config.js';import {Activation} from './activation.js';
+const form=document.getElementById('activateForm'),message=document.getElementById('message'),a=new Activation(config),button=form.querySelector('button');
+form.onsubmit=async e=>{e.preventDefault();button.disabled=true;const data=new FormData(form);try{await a.activate(data.get('email'),data.get('code'),data.get('password'),data.get('repeat'));form.reset();form.hidden=true;message.textContent='Пароль установлен. Перейдите ко входу в CRM.';}catch(err){message.textContent=err.message;form.elements.password.value='';form.elements.repeat.value='';}finally{button.disabled=false;}};
