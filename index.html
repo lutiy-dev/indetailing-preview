@@ -35,7 +35,7 @@ footer .site-phone{white-space:nowrap;font-size:15px;letter-spacing:.015em}
 
 /* Contact footer, scoped to this page; placeholder details are explicitly labeled. */
 footer.site-footer{display:block;background:var(--milk);color:var(--ink);border-top:1px solid var(--line);padding:clamp(34px,5vw,68px) 6vw 26px;text-align:left;overflow-wrap:anywhere}
-.site-footer .footer-main{display:grid;grid-template-columns:1.05fr 1.15fr .55fr;gap:clamp(22px,5vw,72px);align-items:start}
+.site-footer .footer-main{display:grid;grid-template-columns:1.05fr 1.12fr .65fr 1fr;gap:clamp(22px,5vw,72px);align-items:start}
 .site-footer .footer-brand svg{display:block;width:min(230px,100%);height:auto;fill:none;stroke:none;color:var(--ink);margin:0 0 11px}
 .site-footer .footer-brand p{margin:0 0 9px;max-width:38ch;line-height:1.45}
 .site-footer .footer-brand>p:first-of-type{font:normal 20px/1.3 Georgia}
@@ -55,6 +55,16 @@ footer.site-footer{display:block;background:var(--milk);color:var(--ink);border-
 .site-footer .footer-bottom p{max-width:none;margin:0 0 7px;line-height:1.55}
 .site-footer .footer-demo{opacity:.72}
 @media(max-width:950px){footer.site-footer{padding:32px 6vw calc(24px + env(safe-area-inset-bottom))}.site-footer .footer-main{grid-template-columns:1fr;gap:26px}.site-footer .footer-brand svg{width:min(205px,100%)}.site-footer .footer-brand,.site-footer .footer-contacts,.site-footer .footer-links{border-bottom:1px solid var(--line);padding-bottom:22px}.site-footer .footer-bottom{grid-template-columns:1fr;border-top:0;margin-top:25px;padding-top:0;gap:14px}.site-footer .footer-links a{min-height:34px}}
+
+/* Legal links and separate demo acknowledgement. */
+.site-footer .footer-legal{min-width:0}
+.site-footer .footer-legal a{overflow-wrap:anywhere}
+@media (min-width:951px) and (max-width:1200px){.site-footer .footer-main{grid-template-columns:1fr 1fr;gap:28px}}
+#request .form-legal{grid-column:1/-1;font-size:14px}
+#request .form-legal .demo-consent{display:flex;align-items:flex-start;gap:10px;margin:0 0 8px;line-height:1.5}
+#request .form-legal input[type=checkbox]{display:inline-block;appearance:auto;width:20px;height:20px;min-height:20px;margin:1px 0 0;padding:0;flex:0 0 20px;accent-color:#b39261}
+#request .form-legal p{margin:8px 0 0;font-size:12px}
+#request .form-legal a{display:inline;text-decoration:underline;text-underline-offset:3px}
 </style>
 <header><button id="theme"></button><a href="#services">Услуги</a><a href="#calc" onclick="mode(false)">Калькулятор</a><strong class="site-wordmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="235 307 1090 320" role="img" aria-label="InDetailing" focusable="false"><title>InDetailing</title><path fill="#b39261" d="M355 446 C609 270 1011 274 1253 445 C1017 295 612 279 355 446 Z" />
 
@@ -102,7 +112,7 @@ footer.site-footer{display:block;background:var(--milk);color:var(--ink);border-
 <label>Длина, см<input type="number" inputmode="decimal" min="1" max="50000" step="any" id="lengthCm" placeholder="240"></label><label>Ширина, см<input type="number" inputmode="decimal" min="1" max="50000" step="any" id="widthCm" placeholder="90"></label>
 <output id="result"></output>
 <label>Как к вам обращаться<input required maxlength="60" pattern=".*\S.*"  id="client"></label><label>Телефон<input type="tel" required maxlength="24" pattern="[+0-9 ()\-]{7,24}"  id="phone"></label>
-<div>Демо. Используйте вымышленные данные. Данные не сохраняются и не отправляются.</div>
+<div class="form-legal"><label class="demo-consent"><input type="checkbox" id="demoConsent" required><span>Ознакомлен(а) с <a href="legal/consent.html">проектом согласия</a>. Использую только вымышленные данные.</span></label><a href="legal/privacy.html">Политика обработки персональных данных</a><p>Демо. Данные не сохраняются и не отправляются.</p></div>
 <button>Проверить заполнение</button><div role="status" id="notice"></div></form></section>
 <dialog id="picker" aria-labelledby="pickTitle"><div><h2 id="pickTitle">Выберите услугу</h2><button aria-label="Закрыть" onclick="picker.close()"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div></dialog><footer class="site-footer" aria-label="Контактная информация InDetailing">
 <div class="footer-main">
@@ -128,11 +138,19 @@ footer.site-footer{display:block;background:var(--milk);color:var(--ink);border-
     <a href="#calc" onclick="mode(false)">Калькулятор</a>
     <a href="#calc" onclick="mode(true)">Оставить заявку</a>
   </div>
+  <div class="footer-links footer-legal">
+    <h2>Информация</h2>
+    <a href="legal/details.html">Реквизиты исполнителя</a>
+    <a href="legal/privacy.html">Политика обработки персональных данных</a>
+    <a href="legal/consent.html">Согласие на обработку данных</a>
+    <a href="legal/services.html">Условия оказания услуг</a>
+    <a href="legal/payment.html">Оплата, отмена и претензии</a>
+  </div>
 </div>
 <div class="footer-bottom">
   <div><h2>Реквизиты <small class="footer-placeholder">заполняются</small></h2>
   <p>ИП / ООО — наименование уточняется<br>ИНН — уточняется · ОГРНИП / ОГРН — уточняется</p></div>
-  <div><p>Политика конфиденциальности — уточняется</p><p class="footer-demo">INDETAILING · Демонстрационная версия. Заявки пока не отправляются.</p></div>
+  <div><p>Юридические документы — демонстрационные черновики.</p><p class="footer-demo">INDETAILING · Демонстрационная версия. Заявки пока не отправляются.</p></div>
 </div>
 </footer><nav id="dock" aria-label="Основная навигация">
 <button onclick="window.scrollTo(0,0)"><svg viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/></svg>Главная</button>
