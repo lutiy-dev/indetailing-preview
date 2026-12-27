@@ -94,24 +94,29 @@ footer.site-footer{display:block;background:var(--milk);color:var(--ink);border-
 #works small,#works figcaption span{color:var(--accent)}
 #works h2{margin:12px 0 10px}
 #works .works-intro{max-width:65ch;margin:0 0 26px}
-#works .works-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,34px);max-width:960px;margin-inline:auto}
-#works .works-grid{max-width:1220px}
-@media(min-width:901px){#works .works-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#works .works-frame{max-width:1220px;margin-inline:auto;min-width:0}
+#works .works-controls{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:0 0 12px}
+#works .works-controls[hidden]{display:none}
+#works .works-controls button{min-width:44px;min-height:44px;padding:8px 13px;border:1px solid var(--line);background:var(--milk);color:var(--ink);border-radius:8px;font:14px/1.2 Arial}
+#works .works-controls button:focus-visible,#works .works-grid:focus-visible,#works .work-image a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#works .works-grid{display:flex;gap:clamp(12px,2vw,22px);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:thin;padding-bottom:8px;max-width:100%;margin:0;scroll-behavior:auto}
+#works .works-grid .work-card{flex:0 0 min(78vw,290px)}
+@media(min-width:901px){#works .works-grid .work-card{flex-basis:calc((100% - 44px)/3)}}
 #works .works-demo-note{margin:0 0 24px;padding:12px 16px;border:1px solid var(--line);color:var(--ink);background:var(--tint);font:14px/1.45 Arial}
 #works .work-card[data-demo-repeat] figcaption span{display:inline-block;padding:4px 8px;border:1px solid var(--line);border-radius:4px;line-height:1.35}
 #works .work-card{min-width:0;margin:0;overflow:hidden;border:1px solid var(--line);background:var(--milk)}
-#works .work-image{overflow:hidden;background:var(--tint);aspect-ratio:3/4}
-#works .work-image img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
+#works .work-image{overflow:hidden;background:var(--tint);aspect-ratio:1/1}
+#works .work-image a{display:block;width:100%;height:100%}
+#works .work-image img{display:block;width:100%;height:100%;min-height:0;max-width:100%;object-fit:cover}
 #works figcaption{padding:18px 20px 20px}
 #works figcaption span{display:block;font:12px/1.35 Arial;letter-spacing:.05em}
 #works figcaption strong{display:block;margin:7px 0;font:normal clamp(20px,2.4vw,27px)/1.2 Georgia}
 #works figcaption p{margin:0;font:14px/1.45 Arial}
-@media(max-width:600px){#works{padding:38px 5vw}#works .works-grid{grid-template-columns:minmax(0,1fr)}#works figcaption{padding:14px 16px 16px}}
+@media(max-width:600px){#works{padding:38px 5vw}#works .works-controls{justify-content:flex-start}#works figcaption{padding:14px 16px 16px}}
 @media(prefers-reduced-motion:no-preference){
 #works .work-image img{transition:transform .55s ease}
 @media(hover:hover) and (pointer:fine){#works .work-card:hover .work-image img{transform:scale(1.025)}}
-@supports(animation-timeline:view()){#works .work-card{animation:work-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
-@keyframes work-reveal{from{opacity:.7;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
 }
 </style>
 </head><body>
@@ -160,34 +165,34 @@ footer.site-footer{display:block;background:var(--milk);color:var(--ink);border-
 <small>Портфолио · Защита поверхностей</small>
 <h2 id="works-title">Наши работы</h2>
 <p class="works-intro">Реальные примеры нанесения защитной плёнки и готовой поверхности. Два разных объекта.</p>
-<p class="works-demo-note">Демонстрационный режим: 2 настоящие работы и 4 повтора только для проверки сетки.</p>
-<div class="works-grid">
+<p class="works-demo-note">Демонстрационный режим: 2 настоящие работы и 4 повтора только для проверки ленты.</p>
+<div class="works-frame"><div class="works-controls" hidden><button type="button" class="works-prev" aria-label="Предыдущая работа">‹</button><button type="button" class="works-toggle" aria-pressed="false">Пауза</button><button type="button" class="works-next" aria-label="Следующая работа">›</button></div><div class="works-grid" tabindex="0" role="region" aria-label="Горизонтальная галерея работ">
 <figure class="work-card">
-<div class="work-image"><img src="portfolio/work-film-process.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Нанесение прозрачной защитной плёнки на тёмный стол"></div>
+<div class="work-image"><a href="portfolio/work-film-process.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию полностью: Нанесение прозрачной защитной плёнки на тёмный стол"><img src="portfolio/work-film-process.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Нанесение прозрачной защитной плёнки на тёмный стол"></a></div>
 <figcaption><span>Защита столешницы</span><strong>Процесс нанесения</strong><p>Плёнка в процессе монтажа на тёмной поверхности.</p></figcaption>
 </figure>
 <figure class="work-card">
-<div class="work-image"><img src="portfolio/work-finished-table.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Готовая светлая столешница с каменным рисунком"></div>
+<div class="work-image"><a href="portfolio/work-finished-table.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию полностью: Готовая светлая столешница с каменным рисунком"><img src="portfolio/work-finished-table.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Готовая светлая столешница с каменным рисунком"></a></div>
 <figcaption><span>Защита столешницы</span><strong>Готовый результат</strong><p>Светлая поверхность после выполнения работы.</p></figcaption>
 </figure>
 <figure class="work-card" data-demo-repeat="true">
-<div class="work-image"><img src="portfolio/work-film-process.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Нанесение прозрачной защитной плёнки на тёмный стол"></div>
+<div class="work-image"><a href="portfolio/work-film-process.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию полностью: Нанесение прозрачной защитной плёнки на тёмный стол"><img src="portfolio/work-film-process.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Нанесение прозрачной защитной плёнки на тёмный стол"></a></div>
 <figcaption><span>Демо-повтор · LAB</span><strong>Процесс нанесения</strong><p>Повтор фотографии для проверки галереи, не отдельная работа.</p></figcaption>
 </figure>
 <figure class="work-card" data-demo-repeat="true">
-<div class="work-image"><img src="portfolio/work-finished-table.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Готовая светлая столешница с каменным рисунком"></div>
+<div class="work-image"><a href="portfolio/work-finished-table.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию полностью: Готовая светлая столешница с каменным рисунком"><img src="portfolio/work-finished-table.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Готовая светлая столешница с каменным рисунком"></a></div>
 <figcaption><span>Демо-повтор · LAB</span><strong>Готовый результат</strong><p>Повтор фотографии для проверки галереи, не отдельная работа.</p></figcaption>
 </figure>
 <figure class="work-card" data-demo-repeat="true">
-<div class="work-image"><img src="portfolio/work-film-process.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Нанесение прозрачной защитной плёнки на тёмный стол"></div>
+<div class="work-image"><a href="portfolio/work-film-process.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию полностью: Нанесение прозрачной защитной плёнки на тёмный стол"><img src="portfolio/work-film-process.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Нанесение прозрачной защитной плёнки на тёмный стол"></a></div>
 <figcaption><span>Демо-повтор · LAB</span><strong>Процесс нанесения</strong><p>Повтор фотографии для проверки галереи, не отдельная работа.</p></figcaption>
 </figure>
 <figure class="work-card" data-demo-repeat="true">
-<div class="work-image"><img src="portfolio/work-finished-table.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Готовая светлая столешница с каменным рисунком"></div>
+<div class="work-image"><a href="portfolio/work-finished-table.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию полностью: Готовая светлая столешница с каменным рисунком"><img src="portfolio/work-finished-table.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Готовая светлая столешница с каменным рисунком"></a></div>
 <figcaption><span>Демо-повтор · LAB</span><strong>Готовый результат</strong><p>Повтор фотографии для проверки галереи, не отдельная работа.</p></figcaption>
 </figure>
 </div>
-</section>
+</div></section>
 <section id="calc"><small>Предварительный расчёт</small><h2>Размеры поверхности</h2><form id="request" autocomplete="off">
 <select hidden id="service"></select><label>Услуга<button id="pick" type="button" aria-haspopup="dialog" aria-controls="picker"></button></label><label>Материал или объект<input id="material" placeholder="Например, мрамор"></label>
 <label>Длина, см<input type="number" inputmode="decimal" min="1" max="50000" step="any" id="lengthCm" placeholder="240"></label><label>Ширина, см<input type="number" inputmode="decimal" min="1" max="50000" step="any" id="widthCm" placeholder="90"></label>
@@ -268,4 +273,10 @@ function mode(quick){
 }
 request.oninput=update;update();
 request.onsubmit=e=>{e.preventDefault();if(phone.value.replace(/\D/g,'').length<7){notice.textContent='Проверьте номер телефона';return}
-request.reset();update();notice.textContent='Проверка пройдена. Данные не сохранены и не отправлены.'};</script><dialog id="installHelp" aria-labelledby="installHelpTitle"><h2 id="installHelpTitle">Установка приложения</h2><p id="installHelpText"></p><form method="dialog"><button>Понятно</button></form></dialog><script type="module" src="website-intake-site.js?v=2"></script></body></html>
+request.reset();update();notice.textContent='Проверка пройдена. Данные не сохранены и не отправлены.'};</script><dialog id="installHelp" aria-labelledby="installHelpTitle"><h2 id="installHelpTitle">Установка приложения</h2><p id="installHelpText"></p><form method="dialog"><button>Понятно</button></form></dialog><script>(()=>{'use strict';const root=document.querySelector('#works'),track=root?.querySelector('.works-grid'),controls=root?.querySelector('.works-controls');if(!track||!controls)return;const toggle=controls.querySelector('.works-toggle'),prev=controls.querySelector('.works-prev'),next=controls.querySelector('.works-next'),reduced=matchMedia('(prefers-reduced-motion: reduce)');let playing=!reduced.matches,visible=!('IntersectionObserver' in window),hover=false,raf=0,last=0,pos=track.scrollLeft,dir=1;
+function refresh(){toggle.textContent=playing?'Пауза':'Продолжить';toggle.setAttribute('aria-pressed',String(!playing));toggle.disabled=reduced.matches;controls.hidden=false;}
+function stop(){playing=false;last=0;cancelAnimationFrame(raf);raf=0;refresh();}
+function frame(t){raf=0;if(!playing||!visible||hover||document.hidden){last=0;return;}if(!last){last=t;pos=track.scrollLeft;}const dt=Math.min(60,t-last);last=t;const limit=Math.max(0,track.scrollWidth-track.clientWidth);if(limit>1){pos=Math.max(0,Math.min(limit,pos+dir*dt*.019));track.scrollLeft=pos;if(pos>=limit)dir=-1;else if(pos<=0)dir=1;}raf=requestAnimationFrame(frame);}
+function start(){if(!playing||!visible||hover||document.hidden||raf)return;last=0;pos=track.scrollLeft;raf=requestAnimationFrame(frame);}
+function step(dir){stop();const a=track.querySelector('.work-card');track.scrollBy({left:dir*((a?.getBoundingClientRect().width||track.clientWidth)+14),behavior:reduced.matches?'auto':'smooth'});}
+toggle.addEventListener('click',()=>{if(playing)stop();else if(!reduced.matches){playing=true;refresh();start();}});prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));for(const event of ['pointerdown','touchstart','wheel','focusin','keydown'])track.addEventListener(event,stop,{passive:true});track.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;cancelAnimationFrame(raf);raf=0;last=0;}});track.addEventListener('pointerleave',()=>{hover=false;start();});if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)start();else{cancelAnimationFrame(raf);raf=0;last=0;}},{threshold:.1}).observe(track);document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;last=0;}else start();});const motion=()=>{if(reduced.matches)stop();else refresh();};if(reduced.addEventListener)reduced.addEventListener('change',motion);else reduced.addListener?.(motion);refresh();start();})();</script><script type="module" src="website-intake-site.js?v=2"></script></body></html>
