@@ -1,5 +1,5 @@
-const version='indetail-preview-v19';
-const assets=['marble.webp','windows.webp','glass.webp','cabinet.webp','velvet.webp','film-thin.webp','brands/ultravision.png','brands/never-scratch.png','brands/johnson.png','brands/oracal.webp','brands/nippon.svg','brands/3m.svg','brands/avery.png','brands/hexis.svg','brands/inozetek.svg','brands/kpmf.png','brands/llumar.png','brands/mactac.png','brands/suntek.svg','./','index.html','app.js?v=16','atelier.css?v=16','app.webmanifest','hero.jpg','interior.jpg','icon-192.png','icon-512.png','icon-stone-512.png','apple-touch-icon.png','stone-start.webp'];
+const version='indetail-preview-v20';
+const assets=['marble.webp','windows.webp','glass.webp','cabinet.webp','velvet.webp','film-thin.webp','brands/ultravision.png','brands/never-scratch.png','brands/johnson.png','brands/oracal.webp','brands/nippon.svg','brands/3m.svg','brands/avery.png','brands/hexis.svg','brands/inozetek.svg','brands/kpmf.png','brands/llumar.png','brands/mactac.png','brands/suntek.svg','./','index.html','app.js?v=16','atelier.css?v=17','app.webmanifest','hero.jpg','interior.jpg','icon-192.png','icon-512.png','icon-stone-512.png','apple-touch-icon.png','stone-start.webp'];
 self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(assets)));
 self.onactivate=e=>e.waitUntil((async()=>{
  for(const k of await caches.keys())if(k.startsWith('indetail-preview-')&&k!==version)await caches.delete(k);
