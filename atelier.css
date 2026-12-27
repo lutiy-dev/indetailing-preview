@@ -412,3 +412,8 @@ html:not(.dark) article section{color:var(--ink);text-shadow:0 1px 9px #f5f3efb8
 html:not(.dark) article section button{background:var(--ink);color:var(--milk);border-color:var(--ink);text-shadow:none}
 html:not(.dark) article section button+button{background:#f5f3ef99;color:var(--ink);border-color:var(--ink)}
 html:not(.dark) article section button:hover{background:var(--olive);color:#fff}
+
+/* v47: two real approved works fill the desktop rail without fake repetitions. */
+@media(min-width:951px){
+ body #works .works-grid:has(> .work-card:nth-child(2):last-child) .work-card{flex-basis:calc((100% - var(--works-gap))/2)}
+}
