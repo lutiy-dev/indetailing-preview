@@ -149,23 +149,39 @@ window.visualViewport?.addEventListener('resize',revealField);
 
 function setupBrands(){
  const block=document.querySelector('#brands'), control=document.querySelector('#brand-motion');
- let paused=false, visible=false, frame=0, last=0, drag=null, resume=0;
+ let paused=reduced.matches, visible=false, frame=0, last=0, drag=null, resume=0, optIn=false, wasWide=null;
+ const desktop=matchMedia('(min-width:951px)');
+ const canMove=()=>!reduced.matches||(desktop.matches&&optIn);
  const tracks=Array.from(block.querySelectorAll('.rail'),(rail,i)=>({
   rail, list:rail.firstElementChild, direction:i?1:-1, offset:i?-125:0
  }));
+ const secondItems=Array.from(tracks[1].list.children);
+ const activeTracks=()=>desktop.matches?[tracks[0]]:tracks;
  function draw(t){
+  if(!t.width)return;
   t.offset=((t.offset%t.width)-t.width)%t.width;
   t.rail.querySelectorAll('ul').forEach(el=>el.style.transform='translate3d('+(Math.round(t.offset*devicePixelRatio)/devicePixelRatio)+'px,0,0)');
  }
  function layout(){
-  block.classList.toggle('moving',!reduced.matches);
-  control.hidden=reduced.matches;
+  const wide=desktop.matches;
   for(const t of tracks){
-   t.rail.querySelectorAll('[aria-hidden]').forEach(el=>el.remove());
+   t.rail.querySelectorAll('ul[aria-hidden]').forEach(el=>el.remove());
    t.list.style.transform='';
-   if(reduced.matches) continue;
+   t.width=0;
+  }
+  if(wide!==wasWide){
+   secondItems.forEach(el=>(wide?tracks[0].list:tracks[1].list).append(el));
+   tracks[1].rail.hidden=wide;
+   block.classList.toggle('single-brand-row',wide);
+   wasWide=wide;
+  }
+  block.classList.toggle('moving',canMove());
+  control.hidden=reduced.matches&&!wide;
+  refreshControl();
+  for(const t of activeTracks()){
+   if(!canMove())continue;
    t.width=t.list.getBoundingClientRect().width;
-   if(!t.width) continue;
+   if(!t.width)continue;
    for(let i=0;i<Math.ceil(t.rail.clientWidth/t.width);i++){
     const copy=t.list.cloneNode(true);
     copy.setAttribute('aria-hidden','true');
@@ -175,9 +191,13 @@ function setupBrands(){
   }
   syncMotion();
  }
+ function refreshControl(){
+  control.setAttribute('aria-label',paused?'Запустить движение логотипов':'Остановить движение логотипов');
+  control.querySelector('path').setAttribute('d',paused?'M7 5l11 7-11 7Z':'M9 6v12m6-12v12');
+ }
  function tick(now){
   const dt=Math.min(100,now-last);last=now;
-  if(now>=resume) for(const t of tracks){
+  if(now>=resume) for(const t of activeTracks()){
    t.offset+=t.direction*dt*.019;
    draw(t);
   }
@@ -185,19 +205,17 @@ function setupBrands(){
  }
  function syncMotion(){
   cancelAnimationFrame(frame);
-  if(!paused && !drag && visible && !document.hidden && !reduced.matches){
+  if(!paused && !drag && visible && !document.hidden && canMove()){
    last=performance.now();frame=requestAnimationFrame(tick);
   }
  }
  control.onclick=()=>{
-  paused=!paused;resume=0;
-  control.setAttribute('aria-label',paused?'Запустить движение логотипов':'Остановить движение логотипов');
-  control.querySelector('path').setAttribute('d',paused?'M7 5l11 7-11 7Z':'M9 6v12m6-12v12');
-  syncMotion();
+  if(reduced.matches&&desktop.matches&&!optIn){optIn=true;paused=false;layout();return}
+  paused=!paused;resume=0;refreshControl();syncMotion();
  };
  for(const t of tracks){
   t.rail.onpointerdown=e=>{
-   if(reduced.matches||!e.isPrimary||e.button!==0||drag)return;
+   if(!canMove()||!e.isPrimary||e.button!==0||drag)return;
    t.rail.setPointerCapture(e.pointerId);
    drag={id:e.pointerId,x:e.clientX};syncMotion();
   };
@@ -212,7 +230,8 @@ function setupBrands(){
  }
  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncMotion()}).observe(block);
  document.addEventListener('visibilitychange',syncMotion);
- reduced.addEventListener('change',layout);
+ reduced.addEventListener('change',()=>{optIn=false;if(reduced.matches)paused=true;layout()});
+ desktop.addEventListener('change',()=>{if(!desktop.matches&&reduced.matches){optIn=false;paused=true}layout()});
  new ResizeObserver(layout).observe(block);
  layout();
 }

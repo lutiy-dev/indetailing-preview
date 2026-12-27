@@ -294,3 +294,60 @@ undefined
  #motion:after{content:"";height:14px;width:4px;border-inline:3px solid}
  #motion.play:after{width:0;height:0;border:8px solid transparent;border-left:12px solid white;margin-left:12px}
 }
+
+/* LAB v40: keep the working surface in the frame on landscape desktops.
+   The original mobile-portrait layout, media controls and source are unchanged. */
+@media (min-width:951px) and (orientation:landscape){
+ article{min-height:max(480px,min(50vw,87svh))}
+ article.wide-film-ready #film{object-position:center bottom}
+ article.wide-film-ready:before{background:linear-gradient(180deg,transparent 36%,#11130f26 58%,#11130f70 82%,#11130fd9 100%)}
+ .dark article.wide-film-ready:before{background:linear-gradient(180deg,transparent 36%,#191c1926 58%,#191c1970 82%,#191c19 100%)}
+ article.wide-film-ready section{text-shadow:0 2px 12px #0009}
+ article.wide-film-ready section button{text-shadow:none}
+}
+
+/* LAB v40 — shared desktop alignment; narrow portrait stays intact. */
+@media(min-width:951px){
+ body #services,body #protection,body #brands,body #works,body #calc,body footer.site-footer{padding-inline:max(5vw,calc((100% - 1440px)/2));padding-block:clamp(32px,3vw,52px)}
+ header{position:relative;min-height:100px;grid-template-columns:44px max-content minmax(0,1fr) minmax(0,1fr) max-content;gap:clamp(12px,2vw,32px);align-items:center}
+ header .site-wordmark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+ header>button[onclick]:not(#contact){min-height:40px;padding:9px 15px;border-radius:8px}
+ header>a{width:max-content}
+ header>a:last-of-type{justify-self:end}
+ nav{gap:clamp(15px,3vw,56px)}
+ #services h2{margin-bottom:24px}
+ #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+ #list details{min-width:0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--tint)}
+ #list summary{min-height:44px;font-size:clamp(18px,1.3vw,22px)}
+ #list details[open]{display:flow-root}
+ #list .service-photo{float:none;width:100%;max-width:none;aspect-ratio:16/9;margin:8px 0 12px}
+ #list .service-photo+p,#list details p{max-width:none;margin:12px 0 16px;line-height:1.55}
+ #list button{min-height:42px;padding:9px 16px}
+ #protection{column-gap:clamp(24px,4vw,64px)}
+ #protection .film-cutaway{max-width:440px;width:100%}
+ #brands .rail{max-width:none;width:100%;margin:8px 0 0}
+ #brands.single-brand-row .rail[hidden]{display:none!important}
+ #brands.single-brand-row:not(.moving) .rail{overflow-x:auto;scrollbar-width:thin}
+ #brands.single-brand-row .rail ul{flex:none;flex-wrap:nowrap;width:max-content;justify-content:flex-start}
+ #brands.single-brand-row .rail li{flex:none;width:clamp(152px,11vw,205px);height:84px}
+ #brands.single-brand-row .rail li>img,#brands.single-brand-row .rail .oracal{transform:scale(1.26)}
+ body #works .works-frame{max-width:none;margin:0}
+ body #works .works-grid .work-card{flex-basis:calc((100% - 2 * var(--works-gap))/3)}
+ body #works .work-image{aspect-ratio:5/4}
+ body #works .works-intro{margin-bottom:12px}
+ #calc>small,#calc>h2{display:block;text-align:center}
+ #calc #request{max-width:880px;width:100%;margin-inline:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ #calc #request>label{min-width:0;margin:0;grid-column:auto}
+ #calc #request>output,#calc #request>.form-legal,#calc #request>#notice{grid-column:1/-1}
+ #calc #request>button{grid-column:1/-1;justify-self:center;width:min(100%,380px);min-height:48px}
+ body footer.site-footer{padding-bottom:18px}
+ body .site-footer .footer-main{gap:clamp(18px,2vw,32px);grid-template-columns:1fr 1.15fr .7fr 1.15fr}
+ body .site-footer .footer-main h2{font-size:18px;margin-bottom:9px}
+ body .site-footer .footer-brand>p:first-of-type{font-size:17px}
+ body .site-footer .footer-main .footer-contact-line{margin:7px 0}
+ body .site-footer .footer-links{gap:4px}
+ body .site-footer .footer-links a{min-height:25px;padding:2px 0}
+ body .site-footer .footer-bottom{margin-top:18px;padding-top:14px;gap:15px}
+}
+@media(min-width:1400px){#list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:951px) and (max-width:1150px){body .site-footer .footer-main{grid-template-columns:repeat(2,minmax(0,1fr))}}
