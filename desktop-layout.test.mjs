@@ -1,0 +1,27 @@
+import {readFileSync} from 'node:fs';import vm from 'node:vm';import {test} from 'node:test';import assert from 'node:assert/strict';
+const app=readFileSync(new URL('app.js',import.meta.url),'utf8'),html=readFileSync(new URL('index.html',import.meta.url),'utf8'),css=readFileSync(new URL('atelier.css',import.meta.url),'utf8');
+function fixture(wide,reducedMotion){
+ let raf=0;
+ class E{constructor(name){this.name=name;this.children=[];this.style={};this.hidden=false;this.attrs={};this.clientWidth=900;this.classes=new Set();this.classList={toggle:(name,on)=>on?this.classes.add(name):this.classes.delete(name)}}
+ append(ch){if(ch.parent)ch.remove();ch.parent=this;this.children.push(ch)}
+ remove(){const p=this.parent;if(p)p.children.splice(p.children.indexOf(this),1);this.parent=null}
+ get firstElementChild(){return this.children[0]}
+ setAttribute(n,v){this.attrs[n]=v}
+ querySelectorAll(q){if(q==='ul')return this.children.filter(e=>e.name==='ul');if(q==='ul[aria-hidden]')return this.children.filter(e=>e.name==='ul'&&e.attrs['aria-hidden']);return []}
+ cloneNode(){const c=new E(this.name);this.children.forEach(x=>c.append(x.cloneNode()));return c}
+ getBoundingClientRect(){return{width:this.children.length*160}}
+ }
+ let rails=[new E('rail'),new E('rail')],lists=rails.map((r,i)=>{let l=new E('ul');for(let j=0;j<(i?6:7);j++)l.append(new E('li'));r.append(l);return l});
+ let block=new E('block');block.querySelectorAll=()=>rails;let control=new E('button'),path=new E('path');control.querySelector=()=>path;
+ let desktop={matches:wide,addEventListener(t,f){this.change=f}},reduced={matches:reducedMotion,addEventListener(t,f){this.change=f}};
+ let doc={hidden:false,querySelector:s=>s==='#brands'?block:control,addEventListener(){}};
+ let cb;class IO{constructor(f){cb=f}observe(){}}class RO{constructor(f){this.f=f}observe(){}}
+ let start=app.indexOf('function setupBrands()'),end=app.indexOf('const diagram=',start);
+ vm.runInNewContext(app.slice(start,end),{document:doc,matchMedia:()=>desktop,reduced,IntersectionObserver:IO,ResizeObserver:RO,devicePixelRatio:1,performance:{now:()=>0},requestAnimationFrame:()=>++raf,cancelAnimationFrame(){}});
+ return {desktop,reduced,rails,lists,block,control,visible:()=>cb([{isIntersecting:true}]),get raf(){return raf}};
+}
+test('desktop: all 13 unique brand items form one track and second rail is hidden',()=>{let f=fixture(true,false);assert.equal(f.lists[0].children.length,13);assert.equal(f.lists[1].children.length,0);assert.equal(f.rails[1].hidden,true);assert.ok(f.block.classes.has('single-brand-row'));assert.ok(f.rails[0].children.length>1)});
+test('resizing: original 7+6 items are restored on phone, repeatedly without duplication',()=>{let f=fixture(false,false);assert.deepEqual(f.lists.map(x=>x.children.length),[7,6]);for(let i=0;i<3;i++){f.desktop.matches=true;f.desktop.change();assert.deepEqual(f.lists.map(x=>x.children.length),[13,0]);f.desktop.matches=false;f.desktop.change();assert.deepEqual(f.lists.map(x=>x.children.length),[7,6]);assert.equal(f.rails[1].hidden,false)}});
+test('reduced-motion: static desktop row, explicit play opt-in, next narrow viewport restores static mobile',()=>{let f=fixture(true,true);f.visible();assert.equal(f.raf,0);assert.equal(f.control.hidden,false);assert.ok(!f.block.classes.has('moving'));f.control.onclick();assert.ok(f.raf>0);assert.ok(f.block.classes.has('moving'));f.desktop.matches=false;f.desktop.change();assert.equal(f.control.hidden,true);assert.ok(!f.block.classes.has('moving'));assert.deepEqual(f.lists.map(x=>x.children.length),[7,6])});
+test('desktop layout rules scoped and form/legal fields retained',()=>{let patch=css.slice(css.indexOf('/* LAB v40 — shared'));assert.match(patch,/@media\(min-width:951px\)/);assert.match(patch,/left:50%;top:50%;transform:translate\(-50%,-50%\)/);assert.match(patch,/grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);for(let id of ['service','material','lengthCm','widthCm','result','client','phone','demoConsent','notice'])assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1);assert.ok(html.includes('noindex,nofollow'));assert.equal((html.match(/data-demo-repeat="true"/g)||[]).length,4)});
+test('inline scripts compile, footer legal links and gallery manual play remain',()=>{let n=0;for(let m of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)){if(/src=|type="application\/ld\+json"/.test(m[1]))continue;new vm.Script(m[2]);n++}assert.ok(n>0);assert.ok(html.includes('legal/privacy.html'));assert.ok(html.includes('legal/consent.html'));assert.ok(html.includes('else if(!reduced.matches||desktop.matches){playing=true'));});
