@@ -1,25 +1,23 @@
-import {websiteChoices,encodeWebsiteDraft,makeWebsiteLead} from './website-intake-contract.js?v=1';
-if(new URLSearchParams(location.search).get('lab-intake')==='1'){
- const byId=id=>document.getElementById(id),form=byId('request'),service=byId('service'),material=byId('material'),client=byId('client'),phone=byId('phone'),notice=byId('notice'),length=byId('lengthCm'),width=byId('widthCm'),button=form.querySelector('button:not([type="button"])');
- const id=crypto.randomUUID();
- const current=()=>({v:1,id,kind:Number(service.value),length:length.disabled||length.value===''?null:Number(length.value),width:width.disabled||width.value===''?null:Number(width.value)});
- function sync(){
-  const kind=Number(service.value),c=websiteChoices[kind];if(!c)return;
-  const sample=makeWebsiteLead({v:1,id,kind,length:null,width:null});
-  client.value=sample.client_name;phone.value=sample.phone;material.value=sample.material;
- }
- [client,phone,material].forEach(x=>{x.readOnly=true});
- if(length.value===''&&width.value===''){length.value='240';width.value='90'}
- const legal=form.querySelector('.form-legal p');legal.textContent='LAB: только фиксированные вымышленные контакты. Заявка попадёт в тестовую CRM после входа и подтверждения администратором. Реальный приём не включён.';
- button.textContent='Передать тестовую заявку в CRM';
- document.querySelector('#calc small').textContent='СКВОЗНОЙ ТЕСТ · LAB';
+import {websiteChoices,makeWebsiteLead} from './website-intake-contract.js?v=1';
+import {takeCapability,createIntake} from './website-intake-transport.js?v=1';
+import {config} from './admin/config.js';
+const cap=takeCapability(location,history);
+if(cap){
+ const byId=id=>document.getElementById(id),form=byId('request'),service=byId('service'),material=byId('material'),client=byId('client'),phone=byId('phone'),notice=byId('notice'),length=byId('lengthCm'),width=byId('widthCm'),button=form.querySelector('button:not([type="button"])'),dialog=byId('labIntakeAck'), close=byId('labIntakeClose');
+ // The initial UUID also generates visible synthetic contacts; no contacts cross the boundary.
+ const id=crypto.randomUUID();const transport=createIntake({cap,config,fetcher:fetch.bind(window),uuid:()=>id});
+ const current=()=>({kind:Number(service.value),length:length.disabled||length.value===''?null:Number(length.value),width:width.disabled||width.value===''?null:Number(width.value)});
+ function sync(){const kind=Number(service.value),c=websiteChoices[kind];if(!c)return;const sample=makeWebsiteLead({v:1,id,kind,length:null,width:null});client.value=sample.client_name;phone.value=sample.phone;material.value=sample.material;}
+ [client,phone,material].forEach(x=>{x.readOnly=true});if(!length.value&&!width.value){length.value='240';width.value='90'}
+ form.querySelector('.form-legal p').textContent='Закрытый тест LAB. Только вымышленные контакты. Тестовые заявки сохраняются в CRM; реальный приём не включён.';
+ button.textContent='Отправить тестовую заявку';document.querySelector('#calc small').textContent='СКВОЗНОЙ ТЕСТ · LAB';
  form.addEventListener('input',sync);document.addEventListener('click',()=>queueMicrotask(sync));sync();length.dispatchEvent(new Event('input',{bubbles:true}));
- form.onsubmit=e=>{
-  e.preventDefault();try{
-   if(!byId('demoConsent').checked)throw Error('Подтвердите тестовый режим');
-   sync();const hash=encodeWebsiteDraft(current());
-   const target=new URL('/indetailing-crm-preview/',location.origin);target.hash=hash.slice(1);
-   location.assign(target.href);
-  }catch(err){notice.textContent=err.message;}
+ let busy=false;const message=s=>{notice.textContent=s;notice.setAttribute('role','status')};
+ close.addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{notice.tabIndex=-1;notice.focus()});
+ form.onsubmit=async e=>{e.preventDefault();if(busy||transport.done)return;if(!byId('demoConsent').checked){message('Подтвердите тестовый режим.');return}
+  sync();busy=true;button.disabled=true;form.setAttribute('aria-busy','true');message('Сохраняем тестовую заявку…');
+  try{const ack=await transport.submit(current());byId('labIntakeId').textContent=ack.request_id;message('Тестовая заявка сохранена в CRM.');if(typeof dialog.showModal==='function')dialog.showModal();button.textContent='Тестовая заявка сохранена';}
+  catch(err){const code=err.message;if(code==='LAB_HTTP_400'){message('Проверьте тестовые размеры и повторите. Данные не очищены.')}else if(code==='LAB_HTTP_403'){message('Ссылка LAB недействительна или истекла. Данные сохранены в форме.')}else if(code==='LAB_RETRY_CHANGED'){message('Результат предыдущей попытки неизвестен. Верните прежнюю услугу и размеры и повторите отправку, чтобы не создать дубль.')}else if(code==='LAB_HTTP_409'){message('Конфликт тестовой заявки. Не отправляйте её заново с другой ссылкой; проверьте CRM.')}else{message('Не удалось подтвердить сохранение. Данные остались в форме. Повторите без изменения полей.');}}
+  finally{busy=false;button.disabled=transport.done;form.removeAttribute('aria-busy')}
  };
 }
