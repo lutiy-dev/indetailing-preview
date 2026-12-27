@@ -412,7 +412,3 @@ html:not(.dark) article section{color:var(--ink);text-shadow:0 1px 9px #f5f3efb8
 html:not(.dark) article section button{background:var(--ink);color:var(--milk);border-color:var(--ink);text-shadow:none}
 html:not(.dark) article section button+button{background:#f5f3ef99;color:var(--ink);border-color:var(--ink)}
 html:not(.dark) article section button:hover{background:var(--olive);color:#fff}
-
-/* v45: polished carbon detail, locally dark in either page theme. */
-#protection{--ink:#efe6d6;--accent:#ebd5ad;--line:#e6d9bb38;--surface:#191c19;--milk:#191c19;color:var(--ink);background:#151515 url(carbon-polished.webp) center/cover no-repeat}
-#protection .film-art:before{filter:none;mix-blend-mode:screen}

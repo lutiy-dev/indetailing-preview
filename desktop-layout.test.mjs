@@ -68,10 +68,8 @@ test('light hero retains more of the cleaning detail and still fades fully into 
  assert.ok(parseInt(gradient[4],16)>=217,'strong blending near the bottom');
 });
 
-test('polished carbon is scoped to protection, with dark surface tokens and readable film in either theme',()=>{
- const patch=css.slice(css.indexOf('/* v45:'));
- assert.match(patch,/#protection\{[^}]*color:var\(--ink\)[^}]*background:[^;]*url\(carbon-polished\.webp\)/);
- assert.match(patch,/#protection\{[^}]*--ink:#efe6d6[^}]*--accent:#ebd5ad/);
- assert.match(patch,/#protection \.film-art:before\{filter:none;mix-blend-mode:screen\}/);
- assert.doesNotMatch(patch,/(?:#calc|#brands|article|#services)\s*\{/);
+test('protection returns to original theme surface with no carbon overlay',()=>{
+ assert.match(css,/#protection\{background:var\(--surface\);border-block:1px solid var\(--line\)\}/);
+ assert.doesNotMatch(css,/carbon-polished\.webp/);
+ assert.match(css,/\.dark \.film-art:before\{filter:none;mix-blend-mode:screen\}/);
 });
