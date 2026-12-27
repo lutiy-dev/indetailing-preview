@@ -1,4 +1,4 @@
-const version='indetail-preview-v35';
+const version='indetail-preview-v36';
 const assets=['marble.webp','windows.webp','glass.webp','cabinet.webp','velvet.webp','film-thin.webp','brands/ultravision.png','brands/never-scratch.png','brands/johnson.png','brands/oracal.webp','brands/nippon.svg','brands/3m.svg','brands/avery.png','brands/hexis.svg','brands/inozetek.svg','brands/kpmf.png','brands/llumar.png','brands/mactac.png','brands/suntek.svg','./','index.html','website-intake-site.js?v=2','website-intake-contract.js?v=1','app.js?v=18','atelier.css?v=20','app.webmanifest','hero.jpg','interior.jpg','icon-192.png','icon-512.png','icon-stone-512.png','apple-touch-icon.png','stone-start.webp','favicon.ico','favicon-32.png','favicon-48.png'];
 self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(assets)));
 self.onactivate=e=>e.waitUntil((async()=>{
