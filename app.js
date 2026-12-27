@@ -227,3 +227,26 @@ new IntersectionObserver(([entry],observer)=>{
   observer.disconnect();
  }
 },{threshold:.32}).observe(diagram);
+
+// Two isolated decorative layers; one passive scroll listener, one RAF only while visible.
+(() => {
+ const layers = [{el:document.querySelector('#protection .film-art'),amp:20},{el:document.querySelector('#calc'),amp:24}].filter(x=>x.el);
+ if(!layers.length||!('IntersectionObserver' in window))return;
+ let raf=0;
+ const enabled=()=>!reduced.matches&&!navigator.connection?.saveData&&!document.hidden;
+ const clear=()=>{if(raf)cancelAnimationFrame(raf);raf=0;layers.forEach(({el})=>el.style.removeProperty('--indetail-glow'))};
+ const update=()=>{raf=0;if(!enabled()){clear();return}const view=window.innerHeight||1;
+  for(const item of layers){if(!item.visible)continue;const rect=item.el.getBoundingClientRect();
+   const progress=Math.max(-1,Math.min(1,(view/2-rect.top-rect.height/2)/view));
+   item.el.style.setProperty('--indetail-glow',`${Math.round(progress*item.amp)}px`);
+  }
+ };
+ const schedule=()=>{if(!enabled()){clear();return}if(!raf&&layers.some(x=>x.visible))raf=requestAnimationFrame(update)};
+ const observer=new IntersectionObserver(entries=>{for(const entry of entries){const item=layers.find(x=>x.el===entry.target);if(item){item.visible=entry.isIntersecting;if(!item.visible)item.el.style.removeProperty('--indetail-glow')}}schedule()});
+ layers.forEach(({el})=>observer.observe(el));
+ window.addEventListener('scroll',schedule,{passive:true});
+ window.addEventListener('resize',schedule,{passive:true});
+ reduced.addEventListener('change',schedule);
+ document.addEventListener('visibilitychange',schedule);
+ navigator.connection?.addEventListener?.('change',schedule);
+})();
