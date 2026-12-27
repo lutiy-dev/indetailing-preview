@@ -1,4 +1,4 @@
-import {config} from './config.js';import {CrmClient,services,statuses} from './api.js?v=4';import {enhanceSelect} from './picker.js?v=3';import {recordFacts} from './records.js?v=4';
+import {config} from './config.js';import {CrmClient,services,statuses} from './api.js?v=5';import {enhanceSelect} from './picker.js?v=3';import {recordFacts} from './records.js?v=4';
 let sessionStore;try{sessionStore=window.sessionStorage}catch{}
 const $=id=>document.getElementById(id),crm=new CrmClient(config,undefined,sessionStore),msg=t=>{$('message').textContent=t};let records=[],pendingId=null,view='leads';
 const option=(select,value,text)=>{const o=document.createElement('option');o.value=value;o.textContent=text;select.append(o)};

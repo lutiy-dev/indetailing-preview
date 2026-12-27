@@ -17,6 +17,11 @@ globalThis.fetch=async function(url,options){
  else if(path.includes('/token?'))body={access_token:'synthetic-access',refresh_token:'never-store-this',user:fixture};
  else if(path==='/auth/v1/user'){if(mode==='expired')status=401;else if(mode==='server')status=503;else body=fixture}
  else if(path.includes('crm_admins'))body=mode==='notAdmin'?[]:[{user_id:fixture.id}];
+ // A successful header response may still fail while consuming the stream.
+ if((mode==='bodyUser'&&path==='/auth/v1/user')||(mode==='bodyMembership'&&path.includes('crm_admins'))) {
+   const stream=new ReadableStream({start(controller){controller.error(new DOMException('Timed out while reading body','TimeoutError'))}});
+   return new Response(stream,{status:200});
+ }
  return{ok:status===200,status,json:async()=>body,text:async()=>JSON.stringify(body)}
 };
 try{
@@ -32,11 +37,19 @@ try{
  mode='network';crm=new CrmClient(conf,undefined,storage);assert.equal(await crm.restore(),false);assert.equal(crm.restoreReason,'network');assert.equal(m.size,1);assert.equal(crm.token,null);
  mode='server';assert.equal(await crm.restore(),false);assert.equal(crm.restoreReason,'network');assert.equal(m.size,1);
  mode='ok';assert.equal(await crm.restore(),true);
+ for(const failure of ['bodyUser','bodyMembership']){
+   mode=failure;crm=new CrmClient(conf,undefined,storage);
+   assert.equal(await crm.restore(),false);
+   assert.equal(crm.restoreReason,'network',failure+' must be retryable');
+   assert.deepEqual([...m.values()],['synthetic-access']);
+   assert.equal(crm.token,null);assert.equal(crm.user,null);
+   mode='ok';assert.equal(await crm.restore(),true);assert.equal(crm.user.id,fixture.id);
+ }
  mode='notAdmin';crm=new CrmClient(conf,undefined,storage);assert.equal(await crm.restore(),false);assert.equal(crm.restoreReason,'expired');assert.equal(m.size,0);
  mode='ok';await crm.signIn(fixture.email,'synthetic-password',true);mode='expired';crm=new CrmClient(conf,undefined,storage);assert.equal(await crm.restore(),false);assert.equal(m.size,0);
  mode='ok';await crm.signIn(fixture.email,'synthetic-password',false);assert.equal(m.size,0);await crm.signIn(fixture.email,'synthetic-password',true);await crm.signOut();assert.equal(m.size,0);assert.equal(crm.token,null);
  const facts=Object.fromEntries(recordFacts({phone:'+10000000000',service:'countertop',material:'LAB',length_cm:180,width_cm:120,status:'NEW',created_at:'2026-01-01'},services,statuses));
  assert.equal(facts['Услуга'],'Столешницы');assert.equal(facts['Площадь'],'2,16 м²');assert.match(facts['Стоимость'],/По смете/);
  const blank=Object.fromEntries(recordFacts({length_cm:null,width_cm:120},services,statuses));assert.equal(blank['Площадь'],'Нужны оба размера');assert.equal(blank['Габариты'],'— × 120 см');
- console.log('PASS: native receiver, activation, invalid OTP, sign-in, session restore, offline/503 retry, denied role, expiry, opt-out, logout, record fields and area');
+ console.log('PASS: native receiver, activation, invalid OTP, sign-in, session restore, offline/503/body timeout retry, denied role, expiry, opt-out, logout, record fields and area');
 }finally{globalThis.fetch=nativeFetch}
