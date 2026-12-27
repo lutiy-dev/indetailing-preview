@@ -280,3 +280,5 @@ body:has(#picker[open]){overflow:hidden}
 
 /* Preserve readable controls on the intentionally dark desktop calculator in light theme. */
 @media(min-width:951px){html:not(.dark) #calc{--ink:#f5f3ef;--milk:#242625;--accent:#ebd5ad;--line:#e6d9bb38;--tint:#fff4db0b}}
+undefined
+#installHelp{width:min(480px,calc(100% - 20px));max-height:86dvh;background:var(--surface);color:var(--ink);padding:24px;border:1px solid var(--line);border-radius:17px}#installHelp::backdrop{background:#0e100f80;backdrop-filter:blur(5px)}body:has(#installHelp[open]){overflow:hidden}#installHelp h2{margin:0 0 12px;font-size:26px}#installHelp p{margin:12px 0 20px;line-height:1.55}#installHelp button{width:100%;min-height:44px}@media (max-width:600px){#installHelp{margin:auto auto calc(10px + env(safe-area-inset-bottom))}}

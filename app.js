@@ -17,7 +17,7 @@ window.addEventListener('appinstalled',()=>installButton.hidden=true);
 installButton.hidden=matchMedia('(display-mode: standalone)').matches||!!navigator.standalone;
 installButton.onclick=async()=>{
  if(invitation){const event=invitation;invitation=null;await event.prompt();return}
- alert(location.protocol==='file:'?'Для установки откройте сайт через локальный сервер или HTTPS.':!isSecureContext?'Для установки нужен HTTPS.':/iPhone|iPad/.test(navigator.userAgent)?'Откройте «Поделиться» → «На экран Домой».':'Откройте меню Chrome ⋮ и выберите установку приложения или добавление на главный экран. На компьютере проверьте также значок установки в адресной строке.')
+ const help=document.querySelector('#installHelp');document.querySelector('#installHelpText').textContent=(location.protocol==='file:'?'Для установки откройте сайт через локальный сервер или HTTPS.':!isSecureContext?'Для установки нужен HTTPS.':/iPhone|iPad/.test(navigator.userAgent)?'Откройте «Поделиться» → «На экран Домой».':'Откройте меню Chrome ⋮ и выберите установку приложения или добавление на главный экран. На компьютере проверьте также значок установки в адресной строке.');help.showModal()
 };
 if(location.protocol!=='file:'){
  const link=document.createElement('link');link.rel='manifest';link.href='app.webmanifest';document.head.append(link);

@@ -1,6 +1,7 @@
-import {config} from '../config.js';import {services} from '../api.js';import {settings} from './settings.js';
+import {config} from '../config.js';import {services} from '../api.js?v=3';import {enhanceSelect} from '../picker.js?v=3';import {settings} from './settings.js';
 const get=id=>document.getElementById(id),form=get('requestForm'),button=get('submit'),message=get('message');let token='',widget=null,pendingId=null;
 for(const [v,t] of Object.entries(services)){const o=document.createElement('option');o.value=v;o.textContent=t;get('services').append(o);}
+enhanceSelect(get('services'),'Выберите услугу','service');
 const clear=()=>{token='';button.disabled=true;if(widget!==null&&window.turnstile)window.turnstile.reset(widget);};
 if(settings.enabled&&settings.sitekey){
  const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;script.defer=true;
