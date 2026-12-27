@@ -25,3 +25,28 @@ test('resizing: original 7+6 items are restored on phone, repeatedly without dup
 test('reduced-motion: static desktop row, explicit play opt-in, next narrow viewport restores static mobile',()=>{let f=fixture(true,true);f.visible();assert.equal(f.raf,0);assert.equal(f.control.hidden,false);assert.ok(!f.block.classes.has('moving'));f.control.onclick();assert.ok(f.raf>0);assert.ok(f.block.classes.has('moving'));f.desktop.matches=false;f.desktop.change();assert.equal(f.control.hidden,true);assert.ok(!f.block.classes.has('moving'));assert.deepEqual(f.lists.map(x=>x.children.length),[7,6])});
 test('desktop layout rules scoped and form/legal fields retained',()=>{let patch=css.slice(css.indexOf('/* LAB v40 — shared'));assert.match(patch,/@media\(min-width:951px\)/);assert.match(patch,/left:50%;top:50%;transform:translate\(-50%,-50%\)/);assert.match(patch,/grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);for(let id of ['service','material','lengthCm','widthCm','result','client','phone','demoConsent','notice'])assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1);assert.ok(html.includes('noindex,nofollow'));assert.equal((html.match(/data-demo-repeat="true"/g)||[]).length,4)});
 test('inline scripts compile, footer legal links and gallery manual play remain',()=>{let n=0;for(let m of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)){if(/src=|type="application\/ld\+json"/.test(m[1]))continue;new vm.Script(m[2]);n++}assert.ok(n>0);assert.ok(html.includes('legal/privacy.html'));assert.ok(html.includes('legal/consent.html'));assert.ok(html.includes('else if(!reduced.matches||desktop.matches){playing=true'));});
+
+test('wide portfolio fills the outer grid, displays short captions, preserves all links and honest demo labels',()=>{
+ const patch=css.slice(css.indexOf('/* v42:'));
+ assert.match(patch,/@media\(min-width:951px\)/);assert.match(patch,/grid-column:1\/-1/);assert.match(patch,/figcaption\{display:flex/);
+ assert.equal((html.match(/data-demo-repeat="true"/g)||[]).length,4);
+ assert.equal((html.match(/aria-haspopup="dialog" href="portfolio\//g)||[]).length,6);
+ assert.equal((html.match(/<span>Демо · LAB<\/span>/g)||[]).length,4);
+ assert.ok(html.includes('works-toggle')&&html.includes('works-prev')&&html.includes('works-next'));
+});
+
+test('calculator guidance is optional, mode-aware and does not alter estimate formulas',()=>{
+ assert.ok(html.includes('<h2>Узнать стоимость</h2>'));assert.equal((html.match(/aria-describedby="measureHint"/g)||[]).length,2);
+ assert.ok(html.includes("document.getElementById('measureHint').hidden=partner||lengthCm.parentElement.hidden"));
+ assert.ok(html.includes("lengthCm.value*widthCm.value/10000"));
+ assert.ok(html.includes("Можно оставить заявку без размеров"));
+ assert.ok(html.includes("quick?'Оставить заявку':'Узнать стоимость'"));
+});
+
+test('service photos request only on expanded card, then recover from network error',()=>{
+ let photo,status,handler;class Img{constructor(){photo=this}set src(x){this.request=x}};const card={open:false,querySelector:()=>({after:(s)=>{status=s}}),addEventListener:(type,fn)=>{assert.equal(type,'toggle');handler=fn}};
+ const snippet=app.slice(app.indexOf('if(serviceImages[i]){'),app.indexOf(' const btn=document.createElement',app.indexOf('if(serviceImages[i]){')));
+ vm.runInNewContext(snippet,{serviceImages:[['marble.webp','photo']],i:0,list:{children:[card]},Image:Img,document:{createElement:()=>({setAttribute(){}})}});
+ assert.equal(photo.request,undefined);assert.equal(photo.hidden,true);card.open=true;handler();assert.equal(photo.request,'marble.webp');assert.equal(photo.loading,'eager');assert.equal(status.hidden,false);
+ photo.onerror();assert.equal(photo.hidden,true);assert.match(status.textContent,/недоступно/);card.open=false;handler();card.open=true;handler();photo.onload();assert.equal(photo.hidden,false);assert.equal(status.hidden,true);
+});
