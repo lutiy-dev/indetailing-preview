@@ -18,7 +18,7 @@ test('saveData prevents preload and playback',()=>{let f=fixture({saveData:true}
 test('pause preference survives rotation',()=>{let f=fixture();f.visible(true);f.motion.onclick();assert.equal(f.film.paused,true);f.p.matches=true;f.p.onchange();assert.equal(f.film.src,'');assert.equal(f.film.paused,true)});
 test('hidden tab and offscreen pause',()=>{let f=fixture();f.visible(true);f.doc.hidden=true;f.visibility();assert.equal(f.film.paused,true);f.doc.hidden=false;f.visibility();assert.equal(f.film.paused,false);f.visible(false);assert.equal(f.film.paused,true)});
 test('failed landscape leaves poster and recover on portrait',()=>{let f=fixture();f.visible(true);f.film.error={code:4};f.film.onerror();assert.equal(f.motion.hidden,true);assert.equal(f.classes.has('wide-film-ready'),false);f.p.matches=true;f.p.onchange();assert.equal(f.film.src,'hero-loop-v2.mp4');assert.equal(f.film.hidden,false);assert.equal(f.motion.hidden,false)});
-test('PWA cache versions sync and video not pre-cached',()=>{const i=readFileSync(new URL('index.html',import.meta.url),'utf8'),s=readFileSync(new URL('sw.js',import.meta.url),'utf8');for(let v of ['app.js?v=20','atelier.css?v=23']){assert.ok(i.includes(v));assert.ok(s.includes(v))}assert.ok(s.includes('indetail-preview-v40'));assert.ok(!s.includes('hero-loop-wide-v1.mp4'))});
+test('PWA cache versions sync and video not pre-cached',()=>{const i=readFileSync(new URL('index.html',import.meta.url),'utf8'),s=readFileSync(new URL('sw.js',import.meta.url),'utf8');for(let v of ['app.js?v=20','atelier.css?v=24']){assert.ok(i.includes(v));assert.ok(s.includes(v))}assert.ok(s.includes('indetail-preview-v41'));assert.ok(!s.includes('hero-loop-wide-v1.mp4'))});
 
 test('desktop landscape crop anchors the entire bottom edge; mobile layout remains in the original rules',()=>{
  const css=readFileSync(new URL('atelier.css',import.meta.url),'utf8');
@@ -29,4 +29,14 @@ test('desktop landscape crop anchors the entire bottom edge; mobile layout remai
   assert.ok(next>=old);assert.ok(Math.min(next,frame)>Math.min(old,frame));
   const topCrop=Math.max(0,frame-next);assert.equal(topCrop+Math.min(next,frame),frame);
  }
+});
+
+test('wide poster and video share crop and overlay, portrait untouched',()=>{
+ const css=readFileSync(new URL('atelier.css',import.meta.url),'utf8'),sw=readFileSync(new URL('sw.js',import.meta.url),'utf8');
+ const patch=css.slice(css.indexOf('/* v41:'));
+ assert.match(patch,/background-image:url\(hero-wide-poster-v1.webp\)/);
+ assert.match(patch,/article::before,article.wide-film-ready::before/);
+ assert.match(patch,/background-position:center bottom/);
+ assert.ok(sw.includes('hero-wide-poster-v1.webp'));
+ assert.ok(!sw.includes('hero-loop-wide-v1.mp4'));
 });

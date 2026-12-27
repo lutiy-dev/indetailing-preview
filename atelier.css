@@ -351,3 +351,33 @@ undefined
 }
 @media(min-width:1400px){#list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:951px) and (max-width:1150px){body .site-footer .footer-main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* v41: wide first-frame poster shares identical crop and overlay with the film. */
+@media (min-width:951px), (max-width:950px) and (orientation:landscape){
+ article{background-image:url(hero-wide-poster-v1.webp);background-size:cover;background-position:center}
+ article::before,article.wide-film-ready::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 32%,#11130f30 55%,#11130f88 80%,#11130fe6 100%)}
+ .dark article::before,.dark article.wide-film-ready::before{background:linear-gradient(180deg,transparent 32%,#191c1930 55%,#191c1988 80%,#191c19 100%)}
+ article section{text-shadow:0 2px 12px #0009}
+ article section button{text-shadow:none}
+}
+@media (min-width:951px) and (orientation:landscape){
+ article{background-position:center bottom}
+}
+/* v41: compact desktop footer without removing contact or legal content. */
+@media(min-width:951px){
+ body footer.site-footer{padding-top:24px;padding-bottom:14px}
+ body .site-footer .footer-main{gap:clamp(16px,1.8vw,26px)}
+ body .site-footer .footer-main h2{margin-bottom:6px}
+ body .site-footer .footer-main .footer-contact-line{margin:4px 0;gap:1px}
+ body .site-footer .footer-contacts .site-phone{min-height:32px;margin:0 0 3px;font-size:22px}
+ body .site-footer .footer-brand svg{margin-bottom:7px}
+ body .site-footer .footer-brand p{margin-bottom:5px}
+ body .site-footer #install{margin-top:4px;padding:5px 0;min-height:36px}
+ body .site-footer .footer-links{gap:2px}
+ body .site-footer .footer-links a{min-height:25px}
+ body .site-footer .footer-bottom{margin-top:12px;padding-top:10px;gap:12px}
+ body .site-footer .footer-bottom p{margin-bottom:4px}
+}
+@media(min-width:951px){
+ body .site-footer .footer-brand #install .install-arrow{display:inline-block;width:14px;height:14px;min-height:0;margin:0;stroke:currentColor;fill:none}
+}
