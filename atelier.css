@@ -403,3 +403,12 @@ undefined
 @media(max-width:440px){#calc #request>.measure-hint svg{width:70px;height:47px}#calc #request>.measure-hint{gap:9px;font-size:12px}}
 
 #list .service-photo-status{margin:9px 0;font-size:13px;color:var(--accent);line-height:1.4}
+
+/* v43: identical fade for the poster and video, ending in the active page theme. */
+html:not(.dark) article::before,html:not(.dark) article.wide-film-ready::before{
+ background:linear-gradient(180deg,transparent 28%,#f5f3ef59 47%,#f5f3efcc 65%,#f5f3eff0 85%,var(--milk) 100%);
+}
+html:not(.dark) article section{color:var(--ink);text-shadow:0 1px 9px #f5f3efb8}
+html:not(.dark) article section button{background:var(--ink);color:var(--milk);border-color:var(--ink);text-shadow:none}
+html:not(.dark) article section button+button{background:#f5f3ef99;color:var(--ink);border-color:var(--ink)}
+html:not(.dark) article section button:hover{background:var(--olive);color:#fff}

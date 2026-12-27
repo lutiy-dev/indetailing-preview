@@ -50,3 +50,10 @@ test('service photos request only on expanded card, then recover from network er
  assert.equal(photo.request,undefined);assert.equal(photo.hidden,true);card.open=true;handler();assert.equal(photo.request,'marble.webp');assert.equal(photo.loading,'eager');assert.equal(status.hidden,false);
  photo.onerror();assert.equal(photo.hidden,true);assert.match(status.textContent,/недоступно/);card.open=false;handler();card.open=true;handler();photo.onload();assert.equal(photo.hidden,false);assert.equal(status.hidden,true);
 });
+
+test('light theme matches page surface for both static and moving hero, dark keeps its existing fade',()=>{
+ const patch=css.slice(css.indexOf('/* v43:'));
+ assert.match(patch,/html:not\(\.dark\) article::before,html:not\(\.dark\) article.wide-film-ready::before/);
+ assert.match(patch,/var\(--milk\) 100%/);assert.match(patch,/article section\{color:var\(--ink\)/);
+ assert.ok(css.includes('.dark article::before,.dark article.wide-film-ready::before'));assert.ok(css.includes('#191c19 100%'));
+});
