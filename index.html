@@ -106,26 +106,38 @@ footer.site-footer{display:block;background:var(--milk);color:var(--ink);border-
 #works .works-toggle[aria-pressed=false] .works-play,#works .works-toggle[aria-pressed=true] .works-pause{display:none}
 #works .works-controls button:disabled{opacity:.45}
 #works .works-controls button:focus-visible,#works .works-grid:focus-visible,#works .work-image a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-#works .works-grid{--works-gap:clamp(12px,2vw,22px);--caption-band:36px;display:flex;gap:var(--works-gap);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:thin;padding-bottom:8px;max-width:100%;margin:0;scroll-behavior:auto;background-image:linear-gradient(var(--tint),var(--tint));background-size:100% var(--caption-band);background-position:left bottom;background-repeat:no-repeat;background-origin:content-box;background-clip:content-box;border-radius:0 0 8px 8px}
+#works .works-grid{--works-gap:clamp(12px,2vw,22px);display:flex;gap:var(--works-gap);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:thin;padding-bottom:8px;max-width:100%;margin:0;scroll-behavior:auto}
 #works .works-grid .work-card{flex:0 0 min(78vw,290px)}
 @media(min-width:901px){#works .works-grid .work-card{flex-basis:calc((100% - 44px)/3)}}
 #works .works-demo-note{margin:0 0 12px;padding:0;color:var(--ink);opacity:.80;background:transparent;border:0;font:12px/1.45 Arial}
-#works .work-card[data-demo-repeat] figcaption span{display:block;color:var(--accent);font:11px/1.3 Arial;white-space:nowrap;letter-spacing:0;order:2}
 #works .work-card{min-width:0;margin:0;overflow:visible;border:0;background:transparent}
 #works .work-image{overflow:hidden;background:var(--tint);aspect-ratio:1/1;border-radius:10px;isolation:isolate}
 #works .work-image a{display:block;width:100%;height:100%}
 #works .work-image img{display:block;width:100%;height:100%;min-height:0;max-width:100%;object-fit:cover}
-#works figcaption{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;height:var(--caption-band);padding:0 8px;background:transparent;border:0;color:var(--ink)}
-#works .work-card:not(:last-child) figcaption::after{content:'';position:absolute;right:calc(0px - var(--works-gap)/2);top:9px;bottom:9px;width:1px;background:var(--accent);opacity:.38;pointer-events:none}
-#works .work-card:not([data-demo-repeat]) figcaption span{display:block;color:var(--accent);font:11px/1.3 Arial;white-space:nowrap;letter-spacing:0;order:2}
-#works figcaption strong{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0;font:normal clamp(13px,1.3vw,16px)/1.35 Arial;order:1}
-#works figcaption p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
-@media(max-width:600px){#works{padding:38px 5vw}#works figcaption{padding:0 6px}#works .works-card:not([data-demo-repeat]) figcaption span{font-size:10px}}
+#works figcaption{display:none}
+@media(max-width:600px){#works{padding:38px 5vw}}
 @media(prefers-reduced-motion:no-preference){
 #works .work-image img{transition:transform .55s ease}
 @media(hover:hover) and (pointer:fine){#works .work-card:hover .work-image img{transform:scale(1.025)}}
 
 }
+
+#workViewer{position:fixed;inset:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;padding:calc(10px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));border:0;border-radius:0;background:#171916;color:#eee6d8;overscroll-behavior:contain;overflow:hidden}
+#workViewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px}
+#workViewer::backdrop{background:#171916}
+#workViewer .viewer-top,#workViewer .viewer-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+#workViewer .viewer-counter{font:13px/1.3 Arial;color:#cbb99b;padding:0 9px}
+#workViewer .viewer-photo{min-width:0;min-height:0;display:grid;place-items:center;overflow:hidden}
+#workViewer .viewer-photo img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;min-height:0;object-fit:contain;object-position:center;border-radius:8px}
+#workViewer .viewer-caption{flex:1;min-width:0;text-align:center;padding:0 2px}
+#workViewer .viewer-caption strong{display:block;font:normal clamp(17px,2.4vw,25px)/1.2 Georgia;margin:4px 0}
+#workViewer .viewer-caption span{color:#cbb99b;font:12px/1.3 Arial}
+#workViewer .viewer-caption p{font:13px/1.4 Arial;margin:4px auto 0;max-width:60ch;color:#e3ddcf}
+#workViewer button{display:inline-grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:1px solid #d5c29e35;border-radius:12px;color:#d9c6a4;background:transparent;box-shadow:none}
+#workViewer button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+#workViewer button:active{background:#d5c29e20}
+#workViewer button:focus-visible{outline:2px solid #d9c6a4;outline-offset:3px}
+html.work-viewer-open,html.work-viewer-open body{overflow:hidden}
 </style>
 </head><body>
 <header><button id="theme"></button><a href="#services">Услуги</a><a href="#calc" onclick="mode(false)">Калькулятор</a><strong class="site-wordmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="235 307 1090 320" role="img" aria-label="InDetailing" focusable="false"><title>InDetailing</title><path fill="#b39261" d="M355 446 C609 270 1011 274 1253 445 C1017 295 612 279 355 446 Z" />
@@ -176,31 +188,31 @@ footer.site-footer{display:block;background:var(--milk);color:var(--ink);border-
 <p class="works-demo-note">Демонстрационный режим: 2 настоящие работы и 4 повтора только для проверки ленты.</p>
 <div class="works-frame"><div class="works-controls" hidden><button type="button" class="works-prev" aria-label="Предыдущая работа"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></button><button type="button" class="works-toggle" aria-label="Остановить движение" aria-pressed="false"><svg aria-hidden="true" class="works-pause" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12"/></svg><svg aria-hidden="true" class="works-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></button><button type="button" class="works-next" aria-label="Следующая работа"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg></button></div><div class="works-grid" tabindex="0" role="region" aria-label="Горизонтальная галерея работ">
 <figure class="work-card">
-<div class="work-image"><a href="portfolio/work-film-process.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию полностью: Нанесение прозрачной защитной плёнки на тёмный стол"><img src="portfolio/work-film-process.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Нанесение прозрачной защитной плёнки на тёмный стол"></a></div>
+<div class="work-image"><a aria-haspopup="dialog" href="portfolio/work-film-process.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию полностью: Нанесение прозрачной защитной плёнки на тёмный стол"><img src="portfolio/work-film-process.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Нанесение прозрачной защитной плёнки на тёмный стол"></a></div>
 <figcaption><span>Столешницы</span><strong>Процесс нанесения</strong><p>Плёнка в процессе монтажа на тёмной поверхности.</p></figcaption>
 </figure>
 <figure class="work-card">
-<div class="work-image"><a href="portfolio/work-finished-table.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию полностью: Готовая светлая столешница с каменным рисунком"><img src="portfolio/work-finished-table.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Готовая светлая столешница с каменным рисунком"></a></div>
+<div class="work-image"><a aria-haspopup="dialog" href="portfolio/work-finished-table.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию полностью: Готовая светлая столешница с каменным рисунком"><img src="portfolio/work-finished-table.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Готовая светлая столешница с каменным рисунком"></a></div>
 <figcaption><span>Столешницы</span><strong>Готовый результат</strong><p>Светлая поверхность после выполнения работы.</p></figcaption>
 </figure>
 <figure class="work-card" data-demo-repeat="true">
-<div class="work-image"><a href="portfolio/work-film-process.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию полностью: Нанесение прозрачной защитной плёнки на тёмный стол"><img src="portfolio/work-film-process.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Нанесение прозрачной защитной плёнки на тёмный стол"></a></div>
+<div class="work-image"><a aria-haspopup="dialog" href="portfolio/work-film-process.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию полностью: Нанесение прозрачной защитной плёнки на тёмный стол"><img src="portfolio/work-film-process.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Нанесение прозрачной защитной плёнки на тёмный стол"></a></div>
 <figcaption><span>Демо · LAB</span><strong>Процесс нанесения</strong><p>Повтор фотографии для проверки галереи, не отдельная работа.</p></figcaption>
 </figure>
 <figure class="work-card" data-demo-repeat="true">
-<div class="work-image"><a href="portfolio/work-finished-table.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию полностью: Готовая светлая столешница с каменным рисунком"><img src="portfolio/work-finished-table.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Готовая светлая столешница с каменным рисунком"></a></div>
+<div class="work-image"><a aria-haspopup="dialog" href="portfolio/work-finished-table.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию полностью: Готовая светлая столешница с каменным рисунком"><img src="portfolio/work-finished-table.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Готовая светлая столешница с каменным рисунком"></a></div>
 <figcaption><span>Демо · LAB</span><strong>Готовый результат</strong><p>Повтор фотографии для проверки галереи, не отдельная работа.</p></figcaption>
 </figure>
 <figure class="work-card" data-demo-repeat="true">
-<div class="work-image"><a href="portfolio/work-film-process.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию полностью: Нанесение прозрачной защитной плёнки на тёмный стол"><img src="portfolio/work-film-process.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Нанесение прозрачной защитной плёнки на тёмный стол"></a></div>
+<div class="work-image"><a aria-haspopup="dialog" href="portfolio/work-film-process.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию полностью: Нанесение прозрачной защитной плёнки на тёмный стол"><img src="portfolio/work-film-process.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Нанесение прозрачной защитной плёнки на тёмный стол"></a></div>
 <figcaption><span>Демо · LAB</span><strong>Процесс нанесения</strong><p>Повтор фотографии для проверки галереи, не отдельная работа.</p></figcaption>
 </figure>
 <figure class="work-card" data-demo-repeat="true">
-<div class="work-image"><a href="portfolio/work-finished-table.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию полностью: Готовая светлая столешница с каменным рисунком"><img src="portfolio/work-finished-table.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Готовая светлая столешница с каменным рисунком"></a></div>
+<div class="work-image"><a aria-haspopup="dialog" href="portfolio/work-finished-table.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию полностью: Готовая светлая столешница с каменным рисунком"><img src="portfolio/work-finished-table.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Готовая светлая столешница с каменным рисунком"></a></div>
 <figcaption><span>Демо · LAB</span><strong>Готовый результат</strong><p>Повтор фотографии для проверки галереи, не отдельная работа.</p></figcaption>
 </figure>
 </div>
-</div></section>
+</div></section><dialog id="workViewer" aria-modal="true" aria-labelledby="viewerTitle"><div class="viewer-top"><span class="viewer-counter" aria-live="polite"></span><button type="button" class="viewer-close" aria-label="Закрыть фотографию"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="viewer-photo"><img alt=""></div><div class="viewer-bottom"><button type="button" class="viewer-prev" aria-label="Предыдущая фотография"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></button><div class="viewer-caption"><span></span><strong id="viewerTitle"></strong><p></p></div><button type="button" class="viewer-next" aria-label="Следующая фотография"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg></button></div></dialog>
 <section id="calc"><small>Предварительный расчёт</small><h2>Размеры поверхности</h2><form id="request" autocomplete="off">
 <select hidden id="service"></select><label>Услуга<button id="pick" type="button" aria-haspopup="dialog" aria-controls="picker"></button></label><label>Материал или объект<input id="material" placeholder="Например, мрамор"></label>
 <label>Длина, см<input type="number" inputmode="decimal" min="1" max="50000" step="any" id="lengthCm" placeholder="240"></label><label>Ширина, см<input type="number" inputmode="decimal" min="1" max="50000" step="any" id="widthCm" placeholder="90"></label>
@@ -287,4 +299,10 @@ function stop(){playing=false;last=0;cancelAnimationFrame(raf);raf=0;refresh();}
 function frame(t){raf=0;if(!playing||!visible||hover||document.hidden){last=0;return;}if(!last){last=t;pos=track.scrollLeft;}const dt=Math.min(60,t-last);last=t;const limit=Math.max(0,track.scrollWidth-track.clientWidth);if(limit>1){pos=Math.max(0,Math.min(limit,pos+dir*dt*.019));track.scrollLeft=pos;if(pos>=limit)dir=-1;else if(pos<=0)dir=1;}raf=requestAnimationFrame(frame);}
 function start(){if(!playing||!visible||hover||document.hidden||raf)return;last=0;pos=track.scrollLeft;raf=requestAnimationFrame(frame);}
 function step(dir){stop();const a=track.querySelector('.work-card');track.scrollBy({left:dir*((a?.getBoundingClientRect().width||track.clientWidth)+14),behavior:reduced.matches?'auto':'smooth'});}
-toggle.addEventListener('click',()=>{if(playing)stop();else if(!reduced.matches){playing=true;refresh();start();}});prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));for(const event of ['pointerdown','touchstart','wheel','focusin','keydown'])track.addEventListener(event,stop,{passive:true});track.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;cancelAnimationFrame(raf);raf=0;last=0;}});track.addEventListener('pointerleave',()=>{hover=false;start();});if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)start();else{cancelAnimationFrame(raf);raf=0;last=0;}},{threshold:.1}).observe(track);document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;last=0;}else start();});const motion=()=>{if(reduced.matches)stop();else refresh();};if(reduced.addEventListener)reduced.addEventListener('change',motion);else reduced.addListener?.(motion);refresh();start();})();</script><script type="module" src="website-intake-site.js?v=2"></script></body></html>
+toggle.addEventListener('click',()=>{if(playing)stop();else if(!reduced.matches){playing=true;refresh();start();}});prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));for(const event of ['pointerdown','touchstart','wheel','focusin','keydown'])track.addEventListener(event,stop,{passive:true});track.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;cancelAnimationFrame(raf);raf=0;last=0;}});track.addEventListener('pointerleave',()=>{hover=false;start();});if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)start();else{cancelAnimationFrame(raf);raf=0;last=0;}},{threshold:.1}).observe(track);document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;last=0;}else start();});const motion=()=>{if(reduced.matches)stop();else refresh();};if(reduced.addEventListener)reduced.addEventListener('change',motion);else reduced.addListener?.(motion);refresh();start();
+const viewer=document.querySelector('#workViewer'),cards=[...track.querySelectorAll('.work-card')];if(!viewer||typeof viewer.showModal!=='function'||!cards.length)return;const photo=viewer.querySelector('img'),category=viewer.querySelector('.viewer-caption span'),title=viewer.querySelector('#viewerTitle'),description=viewer.querySelector('.viewer-caption p'),counter=viewer.querySelector('.viewer-counter'),close=viewer.querySelector('.viewer-close');let index=0,opener=null,startX=null,startY=null;
+function show(i){index=(i+cards.length)%cards.length;const card=cards[index],source=card.querySelector('.work-image img');photo.src=source.getAttribute('src');photo.alt=source.alt;category.textContent=card.querySelector('figcaption span').textContent;title.textContent=card.querySelector('figcaption strong').textContent;description.textContent=card.querySelector('figcaption p').textContent;counter.textContent=(index+1)+' / '+cards.length;}
+cards.forEach((card,i)=>{const a=card.querySelector('.work-image a');a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();stop();opener=a;show(i);if(!viewer.open){viewer.showModal();document.documentElement.classList.add('work-viewer-open');close.focus();}});});
+close.addEventListener('click',()=>viewer.close());viewer.querySelector('.viewer-prev').addEventListener('click',()=>show(index-1));viewer.querySelector('.viewer-next').addEventListener('click',()=>show(index+1));viewer.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();show(index-1)}else if(e.key==='ArrowRight'){e.preventDefault();show(index+1)}});viewer.addEventListener('close',()=>{document.documentElement.classList.remove('work-viewer-open');photo.removeAttribute('src');opener?.focus({preventScroll:true});opener=null;});
+const area=viewer.querySelector('.viewer-photo');area.addEventListener('touchstart',e=>{if(e.touches.length===1){startX=e.touches[0].clientX;startY=e.touches[0].clientY}else startX=null;},{passive:true});area.addEventListener('touchend',e=>{if(startX===null||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;startX=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)show(index+(dx<0?1:-1));},{passive:true});area.addEventListener('touchcancel',()=>{startX=null;},{passive:true});
+})();</script><script type="module" src="website-intake-site.js?v=2"></script></body></html>
