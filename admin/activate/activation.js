@@ -1,5 +1,5 @@
 export class Activation {
-  constructor(config,fetcher=fetch){if(!config.url.startsWith('https://')||!config.publishableKey.startsWith('sb_publishable_'))throw Error('Неверная конфигурация');this.base=config.url.replace(/\/$/,'');this.key=config.publishableKey;this.fetcher=fetcher;this.session=null;}
+  constructor(config,fetcher=(...args)=>globalThis.fetch(...args)){if(!config.url.startsWith('https://')||!config.publishableKey.startsWith('sb_publishable_'))throw Error('Неверная конфигурация');this.base=config.url.replace(/\/$/,'');this.key=config.publishableKey;this.fetcher=fetcher;this.session=null;}
   async call(path,method,body,access){
     const headers={apikey:this.key,'Content-Type':'application/json'};if(access)headers.Authorization='Bearer '+access;
     return this.fetcher(this.base+'/auth/v1'+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',credentials:'omit'});

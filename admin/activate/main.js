@@ -1,4 +1,4 @@
-import {config} from '../config.js';import {Activation} from './activation.js';
+import {config} from '../config.js';import {Activation} from './activation.js?v=2';
 const form=document.getElementById('activateForm'),message=document.getElementById('message'),success=document.getElementById('success'),show=document.getElementById('showPasswords'),a=new Activation(config),button=form.querySelector('button');
 show.onchange=()=>{for(const n of ['password','repeat'])form.elements[n].type=show.checked?'text':'password'};
 form.onsubmit=async e=>{e.preventDefault();button.disabled=true;message.textContent='Проверяем код и устанавливаем пароль…';const data=new FormData(form);try{await a.activate(data.get('email'),data.get('code'),data.get('password'),data.get('repeat'));form.reset();form.hidden=true;success.textContent='Пароль установлен. Перейдите ко входу в CRM.';}catch(err){message.textContent=err.message||'Не удалось выполнить активацию. Проверьте подключение и повторите.';message.focus();}finally{button.disabled=false;}};
