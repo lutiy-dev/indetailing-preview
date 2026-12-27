@@ -36,15 +36,26 @@ window.addEventListener('scroll',markDock,{passive:true});
 window.addEventListener('resize',markDock);
 markDock();
 const film=document.querySelector('#film'),motion=document.querySelector('#motion');
+const hero=film.closest('article');
 const portrait=matchMedia('(max-width:950px) and (orientation:portrait)');
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
-let visible=false, manual=null;
+let visible=false, manual=null, selected=null;
+const failed=new Set();
+const mediaSource=()=>portrait.matches?'hero-loop-v2.mp4':'hero-loop-wide-v1.mp4';
 function updateFilm(){
+ const source=mediaSource();
+ if(source!==selected){
+   film.pause();
+   hero.classList.remove('wide-film-ready');
+   film.hidden=false;
+   if(film.getAttribute('src')){film.removeAttribute('src');film.load();}
+   selected=source;
+ }
  const wanted=manual??!(reduced.matches||navigator.connection?.saveData);
- motion.hidden=!portrait.matches||!!film.error;
- if(visible && portrait.matches && wanted && !document.hidden && !film.error){
-   if(!film.src) film.src='hero-loop-v2.mp4';
-   film.play().catch(e=>{if(e.name!=='AbortError') showControl()});
+ motion.hidden=failed.has(source);
+ if(visible && wanted && !document.hidden && !failed.has(source)){
+   if(film.getAttribute('src')!==source){film.src=source;}
+   film.play().catch(e=>{if(e.name!=='AbortError')showControl()});
  }else film.pause();
  showControl();
 }
@@ -52,13 +63,19 @@ function showControl(){
  motion.classList.toggle('play',film.paused);
  motion.setAttribute('aria-label',film.paused?'Воспроизвести видео':'Приостановить видео');
 }
+function showReady(){
+ if(!portrait.matches&&film.getAttribute('src')===mediaSource()&&!film.error)hero.classList.add('wide-film-ready');
+}
 motion.onclick=()=>{manual=film.paused;updateFilm()};
-film.onplaying=film.onpause=showControl;
-film.onerror=()=>{film.hidden=true;motion.hidden=true};
+film.onplaying=()=>{showReady();showControl()};
+film.onloadeddata=showReady;
+film.onpause=showControl;
+film.onerror=()=>{const src=film.getAttribute('src');if(!src||src!==mediaSource())return;failed.add(src);film.hidden=true;motion.hidden=true;hero.classList.remove('wide-film-ready')};
 portrait.onchange=updateFilm;
 reduced.onchange=()=>{manual=null;updateFilm()};
 document.addEventListener('visibilitychange',updateFilm);
-new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;updateFilm()}).observe(film);
+if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;updateFilm()}).observe(hero);
+else {visible=true;updateFilm()}
 
 const paths=[
  'M3 9l5-5h13l-5 5H3v4h13l5-5V4M16 9v4M5 13v7m10-7v7m4-10v7',
@@ -250,3 +267,4 @@ new IntersectionObserver(([entry],observer)=>{
  document.addEventListener('visibilitychange',schedule);
  navigator.connection?.addEventListener?.('change',schedule);
 })();
+
