@@ -13,7 +13,7 @@ if(new URLSearchParams(location.search).get('lab-intake')==='1'){
  const legal=form.querySelector('.form-legal p');legal.textContent='LAB: только фиксированные вымышленные контакты. Заявка попадёт в тестовую CRM после входа и подтверждения администратором. Реальный приём не включён.';
  button.textContent='Передать тестовую заявку в CRM';
  document.querySelector('#calc small').textContent='СКВОЗНОЙ ТЕСТ · LAB';
- form.addEventListener('input',sync);document.addEventListener('click',()=>queueMicrotask(sync));sync();
+ form.addEventListener('input',sync);document.addEventListener('click',()=>queueMicrotask(sync));sync();length.dispatchEvent(new Event('input',{bubbles:true}));
  form.onsubmit=e=>{
   e.preventDefault();try{
    if(!byId('demoConsent').checked)throw Error('Подтвердите тестовый режим');
