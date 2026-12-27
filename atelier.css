@@ -267,3 +267,15 @@ body:has(#picker[open]){overflow:hidden}
  #list details[open]{display:flow-root}
  #list .service-photo{float:right;width:43%;margin:12px 0 12px 5%}
 }
+
+/* Subtle scroll-linked light. Diagram geometry and controls do not move. */
+#protection .film-art{isolation:isolate;background:var(--surface)}
+#protection .film-art::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 42% 50%,rgba(159,119,70,.15),transparent 65%),linear-gradient(125deg,transparent 37%,rgba(179,144,93,.12) 48%,transparent 60%);transform:translate3d(0,var(--indetail-glow,0px),0)}
+.dark #protection .film-art::after{background:radial-gradient(ellipse at 42% 50%,rgba(235,213,173,.13),transparent 65%),linear-gradient(125deg,transparent 37%,rgba(235,213,173,.10) 48%,transparent 60%)}
+#calc{position:relative;isolation:isolate;overflow:clip;--weave:rgba(143,111,71,.065)}
+.dark #calc{--weave:rgba(220,192,146,.07)}
+#calc::before,#calc::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none}
+#calc::before{background-image:repeating-linear-gradient(45deg,transparent 0 11px,var(--weave) 12px 13px,transparent 14px 28px),repeating-linear-gradient(-45deg,transparent 0 11px,var(--weave) 12px 13px,transparent 14px 28px);opacity:.72}
+#calc::after{inset:-28px;background:radial-gradient(ellipse at 72% 45%,rgba(175,133,78,.10),transparent 64%);transform:translate3d(var(--indetail-glow,0px),0,0)}
+.dark #calc::after{background:radial-gradient(ellipse at 72% 45%,rgba(235,213,173,.075),transparent 64%)}
+@media(prefers-reduced-motion:reduce){#protection .film-art::after,#calc::after{transform:none}}
