@@ -1,4 +1,4 @@
-import {config} from './config.js';import {CrmClient,services,statuses} from './api.js';
+import {config} from './config.js';import {CrmClient,services,statuses} from './api.js?v=2';
 const $=id=>document.getElementById(id),crm=new CrmClient(config),msg=t=>{$('message').textContent=t};let records=[],pendingId=null,view='leads';
 const option=(select,value,text)=>{const o=document.createElement('option');o.value=value;o.textContent=text;select.append(o)};
 for(const [v,t] of Object.entries(services))option($('services'),v,t);for(const [v,t] of Object.entries(statuses))option($('filter'),v,t);
