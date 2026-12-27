@@ -88,6 +88,28 @@ footer.site-footer{display:block;background:var(--milk);color:var(--ink);border-
 #request .form-legal p{margin:8px 0 0;font-size:12px}
 #request .form-legal a{display:inline;text-decoration:underline;text-underline-offset:3px}
 </style>
+<style>
+/* Portfolio styles are paired with markup so cached CSS versions cannot break this section. */
+#works{padding:clamp(38px,5vw,68px) 8vw;background:var(--surface);color:var(--ink);border-block:1px solid var(--line);scroll-margin-top:24px}
+#works small,#works figcaption span{color:var(--accent)}
+#works h2{margin:12px 0 10px}
+#works .works-intro{max-width:65ch;margin:0 0 26px}
+#works .works-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,34px);max-width:960px;margin-inline:auto}
+#works .work-card{min-width:0;margin:0;overflow:hidden;border:1px solid var(--line);background:var(--milk)}
+#works .work-image{overflow:hidden;background:var(--tint);aspect-ratio:3/4}
+#works .work-image img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
+#works figcaption{padding:18px 20px 20px}
+#works figcaption span{display:block;font:12px/1.35 Arial;letter-spacing:.05em}
+#works figcaption strong{display:block;margin:7px 0;font:normal clamp(20px,2.4vw,27px)/1.2 Georgia}
+#works figcaption p{margin:0;font:14px/1.45 Arial}
+@media(max-width:600px){#works{padding:38px 5vw}#works .works-grid{grid-template-columns:minmax(0,1fr)}#works figcaption{padding:14px 16px 16px}}
+@media(prefers-reduced-motion:no-preference){
+#works .work-image img{transition:transform .55s ease}
+@media(hover:hover) and (pointer:fine){#works .work-card:hover .work-image img{transform:scale(1.025)}}
+@supports(animation-timeline:view()){#works .work-card{animation:work-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
+@keyframes work-reveal{from{opacity:.7;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+}
+</style>
 </head><body>
 <header><button id="theme"></button><a href="#services">Услуги</a><a href="#calc" onclick="mode(false)">Калькулятор</a><strong class="site-wordmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="235 307 1090 320" role="img" aria-label="InDetailing" focusable="false"><title>InDetailing</title><path fill="#b39261" d="M355 446 C609 270 1011 274 1253 445 C1017 295 612 279 355 446 Z" />
 
@@ -129,6 +151,21 @@ footer.site-footer{display:block;background:var(--milk);color:var(--ink);border-
 <p>Подбираем плёнку под фактуру поверхности, условия эксплуатации и нужную степень защиты.</p>
 <div class="rail"><ul><li><img draggable="false" alt="HEXIS" src="brands/hexis.svg" style="width:94px"></li><li><img draggable="false" alt="LLumar" src="brands/llumar.png" style="width:101px"></li><li><span class="oracal"><img draggable="false" alt="ORACAL" src="brands/oracal.webp"></span></li><li><img draggable="false" alt="Nippon" src="brands/nippon.svg" style="width:97px"></li><li><img draggable="false" alt="3M" src="brands/3m.svg" style="width:58px"></li><li><img draggable="false" alt="Inozetek" src="brands/inozetek.svg" style="width:116px"></li><li><img draggable="false" alt="Johnson" src="brands/johnson.png" style="width:119px"></li></ul></div>
 <div class="rail"><ul><li><img draggable="false" alt="Avery Dennison" src="brands/avery.png" style="width:124px"></li><li><img draggable="false" alt="UltraVision" src="brands/ultravision.png" style="width:107px"></li><li><img draggable="false" alt="SunTek" src="brands/suntek.svg" style="width:100px"></li><li><img draggable="false" alt="Never Scratch" src="brands/never-scratch.png" style="width:87px"></li><li><img draggable="false" alt="KPMF" src="brands/kpmf.png" style="width:87px"></li><li><img draggable="false" alt="Mactac" src="brands/mactac.png" style="width:96px"></li></ul></div>
+</section>
+<section id="works" aria-labelledby="works-title">
+<small>Портфолио · Защита поверхностей</small>
+<h2 id="works-title">Наши работы</h2>
+<p class="works-intro">Реальные примеры нанесения защитной плёнки и готовой поверхности. Два разных объекта.</p>
+<div class="works-grid">
+<figure class="work-card">
+<div class="work-image"><img src="portfolio/work-film-process.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Нанесение прозрачной защитной плёнки на тёмный стол"></div>
+<figcaption><span>Защита столешницы</span><strong>Процесс нанесения</strong><p>Плёнка в процессе монтажа на тёмной поверхности.</p></figcaption>
+</figure>
+<figure class="work-card">
+<div class="work-image"><img src="portfolio/work-finished-table.webp" loading="lazy" decoding="async" width="960" height="1280" alt="Готовая светлая столешница с каменным рисунком"></div>
+<figcaption><span>Защита столешницы</span><strong>Готовый результат</strong><p>Светлая поверхность после выполнения работы.</p></figcaption>
+</figure>
+</div>
 </section>
 <section id="calc"><small>Предварительный расчёт</small><h2>Размеры поверхности</h2><form id="request" autocomplete="off">
 <select hidden id="service"></select><label>Услуга<button id="pick" type="button" aria-haspopup="dialog" aria-controls="picker"></button></label><label>Материал или объект<input id="material" placeholder="Например, мрамор"></label>
