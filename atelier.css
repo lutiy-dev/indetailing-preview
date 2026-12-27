@@ -381,3 +381,25 @@ undefined
 @media(min-width:951px){
  body .site-footer .footer-brand #install .install-arrow{display:inline-block;width:14px;height:14px;min-height:0;margin:0;stroke:currentColor;fill:none}
 }
+
+/* v42: wide portfolio strip, narrow viewport unchanged. */
+@media(min-width:951px){
+ body #works{display:grid;grid-template-columns:minmax(5vw,1fr) minmax(0,1440px) minmax(5vw,1fr);padding-inline:0}
+ body #works>small,body #works>h2,body #works>.works-intro,body #works>.works-demo-note{grid-column:2;min-width:0}
+ body #works>.works-frame{grid-column:1/-1;margin:0;max-width:none;min-width:0;padding-inline:clamp(12px,1.4vw,24px)}
+ body #works .works-grid .work-card{flex:0 0 clamp(280px,25vw,490px)}
+ body #works .work-image{aspect-ratio:5/4}
+ body #works .works-frame figcaption{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 9px;padding:9px 2px 4px;color:var(--ink)}
+ body #works .works-frame figcaption span{font-size:12px;white-space:nowrap}
+ body #works .works-frame figcaption strong{font:normal 16px/1.35 Georgia}
+ body #works .works-frame figcaption p{display:none}
+ body #works .works-frame [data-demo-repeat] figcaption span{opacity:.8}
+}
+
+/* v42: guidance shares the existing calculator grid without adding new fields. */
+#calc #request>.measure-hint{grid-column:1/-1;display:flex;align-items:center;gap:14px;min-width:0;padding:9px 12px;background:var(--tint);border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:13px;line-height:1.45;opacity:1}
+#calc #request>.measure-hint svg{width:96px;height:58px;flex:none;color:var(--accent);font:10px Arial}
+#calc #request>.measure-hint strong{display:block;font-weight:600;color:var(--accent);margin-bottom:2px}
+@media(max-width:440px){#calc #request>.measure-hint svg{width:70px;height:47px}#calc #request>.measure-hint{gap:9px;font-size:12px}}
+
+#list .service-photo-status{margin:9px 0;font-size:13px;color:var(--accent);line-height:1.4}

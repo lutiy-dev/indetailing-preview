@@ -99,12 +99,26 @@ const choices=services.map((name,i)=>{
  list.children[i].querySelector('summary').insertAdjacentHTML('afterbegin',symbol);
  if(serviceImages[i]){
   const [src,alt]=serviceImages[i];
-  const photo=new Image(1448,1086);
+  const card=list.children[i],photo=new Image(1448,1086),status=document.createElement('p');
   photo.alt=alt;
   photo.className='service-photo';
-  photo.loading='lazy';
-  photo.src=src;
-  list.children[i].querySelector('summary').after(photo);
+  photo.loading='eager';
+  photo.decoding='async';
+  photo.hidden=true;
+  status.className='service-photo-status';
+  status.setAttribute('role','status');
+  status.hidden=true;
+  let pending=false,loaded=false;
+  function loadPhoto(){
+   if(!card.open||pending||loaded)return;
+   pending=true;status.textContent='Загружаем фотографию…';status.hidden=false;
+   photo.src=src;
+  }
+  photo.onload=()=>{pending=false;loaded=true;status.hidden=true;photo.hidden=false};
+  photo.onerror=()=>{pending=false;photo.hidden=true;status.textContent='Фото пока недоступно. Откройте карточку повторно.'};
+  card.querySelector('summary').after(status,photo);
+  card.addEventListener('toggle',loadPhoto);
+  loadPhoto();
  }
  const btn=document.createElement('button');
  btn.innerHTML=symbol+'<span>'+name+'</span>'+icon('M5 12l5 5L20 6');
