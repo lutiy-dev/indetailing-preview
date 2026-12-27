@@ -103,6 +103,7 @@ body,dialog,option{background:var(--milk);color:var(--ink)}
  article section button{width:auto;margin:0;padding:12px 9px;font-size:clamp(12px,3.5vw,16px)}
  article section button+button{margin-left:2vw}
  article:before{background:linear-gradient(transparent 35%,#15120e45 47%,#15120ec4 65%,#15120eee)}
+ .dark article:before{background:linear-gradient(180deg,transparent 30%,#15120e35 44%,#15120ec4 65%,#191c19ef 86%,var(--milk) 100%)}
 }
 
 :root{--accent:#785a32;--line:#887a653d;--tint:#a08b6914;--surface:#fffaf2}
@@ -268,17 +269,14 @@ body:has(#picker[open]){overflow:hidden}
  #list .service-photo{float:right;width:43%;margin:12px 0 12px 5%}
 }
 
-/* Subtle scroll-linked light. Diagram geometry and controls do not move. */
-#protection .film-art{isolation:isolate;background:var(--surface)}
-#protection .film-art::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 42% 50%,rgba(159,119,70,.15),transparent 65%),linear-gradient(125deg,transparent 37%,rgba(179,144,93,.12) 48%,transparent 60%);transform:translate3d(0,var(--indetail-glow,0px),0)}
-.dark #protection .film-art::after{background:radial-gradient(ellipse at 42% 50%,rgba(235,213,173,.13),transparent 65%),linear-gradient(125deg,transparent 37%,rgba(235,213,173,.10) 48%,transparent 60%)}
+/* Subtle scroll-linked light: calculator only. */
 #calc{position:relative;isolation:isolate;overflow:clip;--weave:rgba(143,111,71,.065)}
 .dark #calc{--weave:rgba(220,192,146,.07)}
 #calc::before,#calc::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none}
 #calc::before{background:var(--weave);-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2212%22%20viewBox%3D%220%200%2020%2012%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.15%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20opacity%3D%22.95%22%20d%3D%22M0%20-3%2010%203%20M0%203%2010%209%20M0%209%2010%2015%22%2F%3E%3Cpath%20opacity%3D%22.55%22%20d%3D%22M10%203%2020%20-3%20M10%209%2020%203%20M10%2015%2020%209%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%22.55%22%20opacity%3D%22.28%22%3E%3Cpath%20d%3D%22M0%20-1%2010%205%2020%20-1%20M0%205%2010%2011%2020%205%20M0%2011%2010%2017%2020%2011%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2212%22%20viewBox%3D%220%200%2020%2012%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.15%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20opacity%3D%22.95%22%20d%3D%22M0%20-3%2010%203%20M0%203%2010%209%20M0%209%2010%2015%22%2F%3E%3Cpath%20opacity%3D%22.55%22%20d%3D%22M10%203%2020%20-3%20M10%209%2020%203%20M10%2015%2020%209%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%22.55%22%20opacity%3D%22.28%22%3E%3Cpath%20d%3D%22M0%20-1%2010%205%2020%20-1%20M0%205%2010%2011%2020%205%20M0%2011%2010%2017%2020%2011%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");-webkit-mask-size:12px 7.2px;mask-size:12px 7.2px;opacity:.28}
 #calc::after{inset:-28px;background:radial-gradient(ellipse at 72% 45%,rgba(175,133,78,.10),transparent 64%);transform:translate3d(var(--indetail-glow,0px),0,0)}
 .dark #calc::after{background:radial-gradient(ellipse at 72% 45%,rgba(235,213,173,.075),transparent 64%)}
-@media(prefers-reduced-motion:reduce){#protection .film-art::after,#calc::after{transform:none}}
+@media(prefers-reduced-motion:reduce){#calc::after{transform:none}}
 
 /* Preserve readable controls on the intentionally dark desktop calculator in light theme. */
 @media(min-width:951px){html:not(.dark) #calc{--ink:#f5f3ef;--milk:#242625;--accent:#ebd5ad;--line:#e6d9bb38;--tint:#fff4db0b}}

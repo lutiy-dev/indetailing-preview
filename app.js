@@ -228,9 +228,9 @@ new IntersectionObserver(([entry],observer)=>{
  }
 },{threshold:.32}).observe(diagram);
 
-// Two isolated decorative layers; one passive scroll listener, one RAF only while visible.
+// Calculator-only decorative light; one passive scroll listener, one RAF only while visible.
 (() => {
- const layers = [{el:document.querySelector('#protection .film-art'),amp:20},{el:document.querySelector('#calc'),amp:24}].filter(x=>x.el);
+ const layers = [{el:document.querySelector('#calc'),amp:24}].filter(x=>x.el);
  if(!layers.length||!('IntersectionObserver' in window))return;
  let raf=0;
  const enabled=()=>!reduced.matches&&!navigator.connection?.saveData&&!document.hidden;
