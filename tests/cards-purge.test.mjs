@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
+const {verifySynthetic,purgeArchived}=await import('data:text/javascript;base64,'+Buffer.from(await readFile(new URL('../admin/cards-purge.js',import.meta.url))).toString('base64'));
+const r={request_id:'20000000-0000-0000-0000-000000000001',updated_at:'2026-12-27T00:00:00Z',archived_at:'stamp',status:'NEW'},verified={...r,synthetic_verified:true};let calls=[];
+let crm={request:async(...a)=>{calls.push(a);return [verified]}};
+assert.deepEqual(await verifySynthetic(crm,r,'SYNTHETIC '+r.request_id),verified);
+await assert.rejects(verifySynthetic(crm,r,'oops'));await assert.rejects(purgeArchived(crm,r,true,'DELETE '+r.request_id));assert.equal(calls.length,1);
+crm={request:async(...a)=>{calls.push(a);return r.request_id}};
+await assert.rejects(purgeArchived(crm,verified,false,'DELETE '+r.request_id));await assert.rejects(purgeArchived(crm,{...verified,status:'COMPLETE'},true,'DELETE '+r.request_id));assert.equal(calls.length,1);
+assert.equal(await purgeArchived(crm,verified,true,'DELETE '+r.request_id),r.request_id);assert.equal(calls[1][2].p_reason,'ERRONEOUS_TEST');assert.equal(calls[1][2].p_expected,r.updated_at);
+console.log('PASS: attestation, typed deletion and checkbox, state guards and RPC contract');

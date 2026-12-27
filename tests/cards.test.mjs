@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const {mutateCard,archiveFilter}=await import('data:text/javascript;base64,'+Buffer.from(await readFile(new URL('../admin/cards.js',import.meta.url))).toString('base64'));
+const a={request_id:'id',updated_at:'2026-12-27T00:00:00Z'},b={...a,archived_at:'timestamp'};
+assert.deepEqual(archiveFilter([a,b]),[a]);assert.deepEqual(archiveFilter([a,b],'archived'),[b]);assert.deepEqual(archiveFilter([a,b],'all'),[a,b]);
+let calls=[];const crm={request:async(...args)=>{calls.push(args);return a}};
+assert.equal(await mutateCard(crm,a,'archive',{reason:'LAB'}),a);
+assert.deepEqual(calls[0],['/rest/v1/rpc/crm_mutate_card','POST',{p_id:'id',p_expected:a.updated_at,p_action:'archive',p_patch:{reason:'LAB'}}]);
+await assert.rejects(mutateCard(crm,{request_id:'id'},'edit'));assert.equal(calls.length,1);
+await assert.rejects(mutateCard({request:async()=>({request_id:'wrong'})},a,'restore'));
+assert.equal(await mutateCard({request:async()=>[a]},a,'restore'),a);
+await assert.rejects(mutateCard({request:async()=>[a,b]},a,'restore'));
+console.log('PASS: archive filters, RPC request contract, missing version and wrong response guards');
