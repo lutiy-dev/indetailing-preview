@@ -43,7 +43,7 @@ function updateFilm(){
  const wanted=manual??!(reduced.matches||navigator.connection?.saveData);
  motion.hidden=!portrait.matches||!!film.error;
  if(visible && portrait.matches && wanted && !document.hidden && !film.error){
-   if(!film.src) film.src='hero.mp4';
+   if(!film.src) film.src='hero-loop-v2.mp4';
    film.play().catch(e=>{if(e.name!=='AbortError') showControl()});
  }else film.pause();
  showControl();
