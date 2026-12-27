@@ -57,3 +57,13 @@ test('light theme matches page surface for both static and moving hero, dark kee
  assert.match(patch,/var\(--milk\) 100%/);assert.match(patch,/article section\{color:var\(--ink\)/);
  assert.ok(css.includes('.dark article::before,.dark article.wide-film-ready::before'));assert.ok(css.includes('#191c19 100%'));
 });
+
+test('light hero retains more of the cleaning detail and still fades fully into page background',()=>{
+ const patch=css.slice(css.indexOf('/* v43:'));
+ const gradient=patch.match(/background:linear-gradient\(180deg,transparent (\d+)%,#f5f3ef([\da-f]{2}) 47%,#f5f3ef([\da-f]{2}) 65%,#f5f3ef([\da-f]{2}) 85%,var\(--milk\) 100%\)/i);
+ assert.ok(gradient,'same light background endpoint and continuous stops');
+ assert.ok(Number(gradient[1])>=35,'keep the middle of the frame clearer');
+ assert.ok(parseInt(gradient[2],16)<=64,'at 47% no more than 25% white tint');
+ assert.ok(parseInt(gradient[3],16)<=153,'at 65% no more than 60% white tint');
+ assert.ok(parseInt(gradient[4],16)>=217,'strong blending near the bottom');
+});
