@@ -9,3 +9,28 @@
  dialog.lead{width:min(600px,calc(100vw - 24px));max-height:88dvh;overflow:auto;background:#242724;color:#f5f3ef;border:1px solid #67695f;border-radius:16px;padding:18px}dialog.lead::backdrop{background:#0009}.tariff-record{border:1px solid #55594f;border-radius:10px;padding:12px;margin:10px 0}.tariff-record p{margin:4px 0;font-size:.85em}.tariff-editors{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}#pricingPanel details{margin:12px 0}#pricingPanel .warning{color:#f2a59c}
 
 .tariff-category{display:inline-block;border-radius:20px;padding:4px 9px;margin:0 6px 6px 0;color:#e5e8e1;background:#353a33}.tariff-category[data-category=interior]{background:#533e2a;color:#f1ddba}.tariff-category[data-category=landscape]{background:#34493a;color:#dbf2df}.tariff-category[data-category=maintenance]{background:#34444f;color:#d5e9f4}
+#analyticsPanel,#operationsPanel{--card:#fffaf4;--line:#d8cbb8;--ink:#292420;--muted:#60564d;--gold:#765c37}
+#leadSearchForm{margin-bottom:10px;border-bottom:1px solid #d8cbb8;padding-bottom:14px}
+.crm-photo-thumb{display:block;width:min(100%,240px);height:auto;max-height:200px;object-fit:contain;border-radius:8px;margin:8px 0}
+#leadPage{font-size:.85rem;color:#60564d}
+@media(max-width:600px){#workPanel>.tabs button{flex:1 1 43%;padding:8px 10px;min-height:44px}#leadSearchForm .fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Same graphite/champagne palette as the reference profile; local, independent preference. */
+html[data-theme=dark]{color-scheme:dark;--bg:#191c19;--card:#252824;--ink:#f5f3ef;--muted:#b9b8af;--gold:#dcc49e;--line:#4e514a;--soft:#383d36;--danger:#f2a59c}
+html[data-theme=dark] body{color:var(--ink);background:var(--bg)}
+html[data-theme=dark] header,html[data-theme=dark] footer{color:var(--muted)}
+html[data-theme=dark] .brand,html[data-theme=dark] .brand span,html[data-theme=dark] .lab,html[data-theme=dark] .record-facts dt{color:var(--gold)}
+html[data-theme=dark] section,html[data-theme=dark] #crmPicker{background:var(--card);border-color:var(--line);color:var(--ink)}
+html[data-theme=dark] p,html[data-theme=dark] #leadPage,html[data-theme=dark] #message{color:var(--muted)}
+html[data-theme=dark] a{color:var(--gold)}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea,html[data-theme=dark] .crm-select{background:#1d211d;color:var(--ink);border-color:#777b70}
+html[data-theme=dark] button{background:#dcc49e;color:#29241c}
+html[data-theme=dark] button.secondary,html[data-theme=dark] .crm-select{background:#383d36;color:var(--ink)}
+html[data-theme=dark] .tabs button[aria-pressed=true]{background:#dcc49e;color:#29241c}
+html[data-theme=dark] .picker-choice,html[data-theme=dark] .picker-close{background:transparent;color:var(--ink)}
+html[data-theme=dark] .picker-choice:not(:disabled):is(:hover,[aria-pressed=true]){background:var(--soft);color:var(--gold)}
+html[data-theme=dark] .crm-select svg,html[data-theme=dark] #crmPicker svg{stroke:var(--gold)}
+html[data-theme=dark] :is(.lead,.customer,.event,.history-record,details,#leadSearchForm,.gallery-editor){border-color:var(--line)}
+html[data-theme=dark] #analyticsPanel,html[data-theme=dark] #operationsPanel{--card:#252824;--line:#4e514a;--ink:#f5f3ef;--muted:#b9b8af;--gold:#dcc49e}
+html[data-theme=dark] #pricingPanel .warning,html[data-theme=dark] .ops-warning{color:var(--danger)}
+html[data-theme=light] #pricingPanel .warning{color:#8e3829}
+html[data-theme=light] dialog.lead{background:#fffaf4;color:#292420;border-color:#ad9f8b}

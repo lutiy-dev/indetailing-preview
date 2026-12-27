@@ -1,0 +1,11 @@
+.wa-toolbar{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.wa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+.wa-card{background:var(--card,#262a25);border:1px solid var(--line,#50534b);border-radius:14px;padding:14px;min-width:0;color:var(--ink,#f5f3ef)}
+.wa-card h3{margin:0 0 8px;font-size:1.04rem}
+.wa-caption,.wa-empty{font-size:.82rem;color:var(--muted,#b9b8af);line-height:1.5;margin:6px 0}
+.wa-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;text-align:center}.wa-metrics strong,.wa-metrics span{display:block}.wa-metrics strong{font-size:clamp(1.3rem,5vw,2rem);font-variant-numeric:tabular-nums}.wa-metrics span{font-size:.8rem;color:var(--muted,#b9b8af)}
+.wa-amount{display:block;font-size:clamp(1.35rem,5vw,2rem);color:var(--gold,#dcc49e);overflow-wrap:anywhere}
+.wa-ring-card>svg{display:block;width:min(100%,170px);margin:8px auto}.wa-ring-number{font-size:19px;font-weight:bold;fill:var(--ink,#f5f3ef)}.wa-ring-sub{font-size:8px;fill:var(--muted,#b9b8af)}
+.wa-legend{padding:0;margin:6px 0;list-style:none;display:grid;gap:6px}.wa-legend li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:.81rem}.wa-legend svg{width:12px;height:12px}
+.wa-line-card>svg{display:block;width:100%;height:auto}.wa-axis{display:flex;justify-content:space-between;gap:6px;font-size:.68rem;color:var(--muted,#b9b8af);flex-wrap:wrap}
+.wa-card details{margin-top:10px;font-size:.82rem}.wa-table{width:100%;font-variant-numeric:tabular-nums;text-align:left}.wa-table td:last-child{text-align:right}
