@@ -294,3 +294,14 @@ undefined
  #motion:after{content:"";height:14px;width:4px;border-inline:3px solid}
  #motion.play:after{width:0;height:0;border:8px solid transparent;border-left:12px solid white;margin-left:12px}
 }
+
+/* LAB v40: keep the working surface in the frame on landscape desktops.
+   The original mobile-portrait layout, media controls and source are unchanged. */
+@media (min-width:951px) and (orientation:landscape){
+ article{min-height:max(480px,min(50vw,87svh))}
+ article.wide-film-ready #film{object-position:center bottom}
+ article.wide-film-ready:before{background:linear-gradient(180deg,transparent 36%,#11130f26 58%,#11130f70 82%,#11130fd9 100%)}
+ .dark article.wide-film-ready:before{background:linear-gradient(180deg,transparent 36%,#191c1926 58%,#191c1970 82%,#191c19 100%)}
+ article.wide-film-ready section{text-shadow:0 2px 12px #0009}
+ article.wide-film-ready section button{text-shadow:none}
+}
