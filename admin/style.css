@@ -34,3 +34,5 @@ html[data-theme=dark] #analyticsPanel,html[data-theme=dark] #operationsPanel{--c
 html[data-theme=dark] #pricingPanel .warning,html[data-theme=dark] .ops-warning{color:var(--danger)}
 html[data-theme=light] #pricingPanel .warning{color:#8e3829}
 html[data-theme=light] dialog.lead{background:#fffaf4;color:#292420;border-color:#ad9f8b}
+
+#installCrm .install-arrow{vertical-align:-2px;display:inline-block}
