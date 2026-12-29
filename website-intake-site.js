@@ -1,11 +1,13 @@
+import {parseLabMarketing} from './marketing-tags.js?v=1';
 import {websiteChoices,makeWebsiteLead} from './website-intake-contract.js?v=1';
-import {takeCapability,createIntake} from './website-intake-transport.js?v=1';
+import {takeCapability,createIntake} from './website-intake-transport.js?v=2';
 import {config} from './admin/config.js';
 const cap=takeCapability(location,history);
 if(cap){
+ const attribution=parseLabMarketing(location.search);
  const byId=id=>document.getElementById(id),form=byId('request'),service=byId('service'),material=byId('material'),client=byId('client'),phone=byId('phone'),notice=byId('notice'),length=byId('lengthCm'),width=byId('widthCm'),button=form.querySelector('button:not([type="button"])'),dialog=byId('labIntakeAck'), close=byId('labIntakeClose');
  // The initial UUID also generates visible synthetic contacts; no contacts cross the boundary.
- let id=crypto.randomUUID();const makeTransport=()=>createIntake({cap,config,fetcher:fetch.bind(window),uuid:()=>id});let transport=makeTransport();
+ let id=crypto.randomUUID();const makeTransport=()=>createIntake({cap,config,fetcher:fetch.bind(window),uuid:()=>id,attribution});let transport=makeTransport();
  const current=()=>({kind:Number(service.value),length:length.disabled||length.value===''?null:Number(length.value),width:width.disabled||width.value===''?null:Number(width.value)});
  function sync(){const kind=Number(service.value),c=websiteChoices[kind];if(!c)return;const sample=makeWebsiteLead({v:1,id,kind,length:null,width:null});client.value=sample.client_name;phone.value=sample.phone;material.value=sample.material;}
  [client,phone,material].forEach(x=>{x.readOnly=true});if(!length.value&&!width.value){length.value='240';width.value='90'}
